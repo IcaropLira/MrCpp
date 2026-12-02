@@ -9,7 +9,7 @@ tags: contagem, subárvores conexas, soma de distâncias, distância k, dp em á
 ## Fórmulas
 
 - Conjuntos conexos que têm `v` como **vértice mais alto**: `f[v] = Π (f[c] + 1)` (cada filho: não entra, ou entra com um conjunto conexo seu). Total = `Σ f[v]`.
-- **Soma de todas as distâncias** = `Σ_arestas sz · (n − sz)` (cada aresta é cruzada por todos os pares separados por ela).
+- **Soma de todas as distâncias** = `Σ_arestas sz · (n − sz)` (cada aresta é cruzada por todos os pares separados por ela). Use `long long` no produto: dois `int` podem transbordar antes da atribuição.
 - **Pares a distância K**: `cnt[v][d]` = vértices da subárvore a profundidade relativa `d`; ao juntar o filho, conte `cnt[u][d] · cnt[v][K−1−d]` **antes** de juntar. O(n·K). Para K grande: small to large ou centroid.
 - Bônus: nº de pares `{a, b}` cujo caminho passa por `v` (inclusive como ponta) = `C(n, 2) − Σ C(sᵢ, 2)`, onde `sᵢ` são os tamanhos das componentes ao remover `v` (os filhos e `n − sz[v]`).
 
@@ -37,7 +37,8 @@ int main() {
     for (int i = 0; i < n - 1; i++) { int a, b; cin >> a >> b; g[a].push_back(b); g[b].push_back(a); }
     vector<int> par(n + 1, 0), ord = {1};
     for (int i = 0; i < (int)ord.size(); i++) { int v = ord[i]; for (int u : g[v]) if (u != par[v]) { par[u] = v; ord.push_back(u); } }
-    vector<ll> f(n + 1, 1), sz(n + 1, 1);
+    vector<ll> f(n + 1, 1);
+    vector<int> sz(n + 1, 1);
     vector<vector<ll>> cnt(n + 1, vector<ll>(K + 1, 0));
     ll conexos = 0, somaDist = 0, pares = 0;
     for (int i = n - 1; i >= 0; i--) {
@@ -46,13 +47,13 @@ int main() {
         for (int u : g[v]) if (u != par[v]) {
             f[v] = f[v] * (f[u] + 1) % MOD;
             sz[v] += sz[u];
-            somaDist += sz[u] * (n - sz[u]);
+            somaDist += 1LL * sz[u] * (n - sz[u]);  // promova antes de multiplicar
             for (int d = 0; d < K; d++) pares += cnt[u][d] * cnt[v][K - 1 - d];   // conta antes de juntar
             for (int d = 0; d < K; d++) cnt[v][d + 1] += cnt[u][d];
         }
         conexos = (conexos + f[v]) % MOD;
     }
-    cout << conexos << ' ' << somaDist << ' ' << pares << '\n';
+    cout << conexos << ' ' << somaDist << ' ' << pares << '\\n';
 }
 ```
 
@@ -72,5 +73,4 @@ saída:
 17 18 4
 ```
 
-
-> Verificação: 400 árvores aleatórias contra enumeração de subconjuntos e BFS.
+> Verificação original: 400 árvores aleatórias contra enumeração de subconjuntos e BFS.
