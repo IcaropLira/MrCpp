@@ -52,7 +52,7 @@ int main() {
         }
         conexos = (conexos + f[v]) % MOD;
     }
-    cout << conexos << ' ' << somaDist << ' ' << pares << '\\n';
+    cout << conexos << ' ' << somaDist << ' ' << pares << '\n';
 }
 ```
 
