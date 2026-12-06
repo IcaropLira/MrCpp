@@ -1,40 +1,36 @@
 ---
 title: E — Knapsack 2
-summary: Troca de dimensão. Mesma mochila, mas W ≤ 10⁹ e cada valor v_i ≤ 10³ (N ≤ 100).
+summary: Troca de dimensão.
 status: done
 complexity: O(N·ΣV)
 tags: dp, atcoder, troca de dimensão, fase 2
 ---
 
-**Fase 2 · troca de dimensão** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_e>
+Mesma mochila, mas W ≤ 10⁹ e cada valor v_i ≤ 10³ (N ≤ 100). [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_e).
 
-## Problema
+> Quando uma dimensão é grande demais, troque o papel de valor e índice. ΣV ≤ 10⁵.
 
-Mesma mochila, mas W ≤ 10⁹ e cada valor v_i ≤ 10³ (N ≤ 100).
+## Resolva em passos
 
-- [ ] Resolvi o E sem olhar a solução
-- [ ] Refiz o E do zero uma semana depois
-
-## Antes de abrir a solução
-
-Quando uma dimensão é grande demais, troque o papel de valor e índice. ΣV ≤ 10⁵.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[v]` = menor peso para obter valor exatamente v.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[v] = min(dp[v], dp[v − v_i] + w_i)` com v decrescente.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[0] = 0`, resto ∞; resposta = maior v com `dp[v] ≤ W`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N·ΣV))
+Código em C++ · O(N·ΣV)
 ```cpp
 // E - Knapsack 2: W até 1e9 mas valores pequenos -> TROCA a dimensão
 // dp[v] = menor peso para obter valor exatamente v (Σv <= 1e5)
@@ -58,9 +54,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3 8
@@ -69,18 +68,18 @@ Exemplo 1:
 5 60
 ```
 
-saída `90`
+Saída: `90`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 1 1000000000
 1000000000 10
 ```
 
-saída `10`
+Saída: `10`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 6 15
@@ -92,10 +91,9 @@ Exemplo 3:
 7 2
 ```
 
-saída `17`
-
-## Confira
+Saída: `17`
+````
 
 ```quiz
-{"perguntas": [{"p": "Qual sinal no enunciado sugere trocar dp[peso] por dp[valor]?", "opcoes": ["N pequeno", "W enorme e valores pequenos", "Pesos negativos", "Valores reais"], "certa": 1, "explicacao": "A tabela precisa ser indexada pela grandeza pequena."}]}
+{"titulo": "Confira", "perguntas": [{"p": "Qual sinal no enunciado sugere trocar dp[peso] por dp[valor]?", "opcoes": ["N pequeno", "W enorme e valores pequenos", "Pesos negativos", "Valores reais"], "certa": 1, "explicacao": "A tabela precisa ser indexada pela grandeza pequena."}]}
 ```

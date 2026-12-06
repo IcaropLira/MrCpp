@@ -1,40 +1,36 @@
 ---
 title: D — Knapsack 1
-summary: Mochila 0/1. N itens com peso w_i e valor v_i, mochila de capacidade W ≤ 10⁵.
+summary: Mochila 0/1.
 status: done
 complexity: O(N·W)
 tags: dp, atcoder, mochila 0/1, fase 2
 ---
 
-**Fase 2 · mochila 0/1** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_d>
+N itens com peso w_i e valor v_i, mochila de capacidade W ≤ 10⁵. Maximize a soma dos valores. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_d).
 
-## Problema
+> Valores chegam a 10⁹·100: use `long long`. Laço crescente transformaria em mochila ilimitada.
 
-N itens com peso w_i e valor v_i, mochila de capacidade W ≤ 10⁵. Maximize a soma dos valores.
+## Resolva em passos
 
-- [ ] Resolvi o D sem olhar a solução
-- [ ] Refiz o D do zero uma semana depois
-
-## Antes de abrir a solução
-
-Valores chegam a 10⁹·100: use `long long`. Laço crescente transformaria em mochila ilimitada.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[c]` = maior valor usando capacidade até c com os itens já vistos.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 Para cada item, `dp[c] = max(dp[c], dp[c − w] + v)` com c **decrescente** (cada item uma vez).
+```
 
+```solucao
+Base, ordem e resposta
 `dp[·] = 0`; resposta `dp[W]`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N·W))
+Código em C++ · O(N·W)
 ```cpp
 // D - Knapsack 1: mochila 0/1 clássica. dp[w] = maior valor com peso total <= w
 // Laço de w DECRESCENTE: cada item é usado no máximo uma vez.
@@ -53,15 +49,18 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "tabela", "problema": "mochila", "itens": [[3, 30], [4, 50], [5, 60]], "W": 8}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3 8
@@ -70,9 +69,9 @@ Exemplo 1:
 5 60
 ```
 
-saída `90`
+Saída: `90`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 5 5
@@ -83,9 +82,9 @@ Exemplo 2:
 1 1000000000
 ```
 
-saída `5000000000`
+Saída: `5000000000`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 6 15
@@ -97,10 +96,9 @@ Exemplo 3:
 7 2
 ```
 
-saída `17`
-
-## Confira
+Saída: `17`
+````
 
 ```quiz
-{"perguntas": [{"p": "Por que o laço de capacidade vai de W para baixo na versão 1D?", "opcoes": ["Para ficar mais rápido", "Para que dp[c − w] ainda seja da linha anterior (item usado no máximo uma vez)", "Porque W é o maior índice", "Não faz diferença"], "certa": 1, "explicacao": "Indo para baixo, dp[c−w] ainda não foi atualizado com o item atual."}]}
+{"titulo": "Confira", "perguntas": [{"p": "Por que o laço de capacidade vai de W para baixo na versão 1D?", "opcoes": ["Para ficar mais rápido", "Para que dp[c − w] ainda seja da linha anterior (item usado no máximo uma vez)", "Porque W é o maior índice", "Não faz diferença"], "certa": 1, "explicacao": "Indo para baixo, dp[c−w] ainda não foi atualizado com o item atual."}]}
 ```

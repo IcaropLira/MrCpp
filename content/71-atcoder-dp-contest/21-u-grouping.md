@@ -1,40 +1,36 @@
 ---
 title: U — Grouping
-summary: Submáscaras o(3^n). N coelhos (N ≤ 16) com afinidade a_ij.
+summary: Submáscaras O(3^n).
 status: done
 complexity: O(3^N)
 tags: dp, atcoder, submáscaras O(3^n), fase 3
 ---
 
-**Fase 3 · submáscaras O(3^n)** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_u>
+N coelhos (N ≤ 16) com afinidade a_ij. Divida-os em grupos maximizando a soma das afinidades dentro dos grupos. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_u).
 
-## Problema
+> Iterar todas as submáscaras de todas as máscaras custa 3^N (cada bit: fora, no resto, no sub).
 
-N coelhos (N ≤ 16) com afinidade a_ij. Divida-os em grupos maximizando a soma das afinidades dentro dos grupos.
+## Resolva em passos
 
-- [ ] Resolvi o U sem olhar a solução
-- [ ] Refiz o U do zero uma semana depois
-
-## Antes de abrir a solução
-
-Iterar todas as submáscaras de todas as máscaras custa 3^N (cada bit: fora, no resto, no sub).
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[mask]` = melhor divisão de mask; `score[mask]` = afinidade se mask for um grupo.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[mask] = max_{sub ⊆ mask, sub ≠ ∅} score[sub] + dp[mask ^ sub]`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[0] = 0`.
 ```
 
 ````solucao
-Solução completa em C++ (O(3^N))
+Código em C++ · O(3^N)
 ```cpp
 // U - Grouping: dp[mask] = melhor divisão de "mask" em grupos. Itera submáscaras: O(3^N)
 #include <bits/stdc++.h>
@@ -60,9 +56,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3
@@ -71,9 +70,9 @@ Exemplo 1:
 20 -100 0
 ```
 
-saída `20`
+Saída: `20`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 2
@@ -81,9 +80,9 @@ Exemplo 2:
 -10 0
 ```
 
-saída `0`
+Saída: `0`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 4
@@ -93,4 +92,5 @@ Exemplo 3:
 1000000000 1000000000 -1 0
 ```
 
-saída `4999999999`
+Saída: `4999999999`
+````

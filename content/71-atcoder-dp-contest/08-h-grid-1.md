@@ -1,40 +1,36 @@
 ---
 title: H — Grid 1
-summary: Grid. Grade H×W com paredes `#`.
+summary: Grid.
 status: done
 complexity: O(H·W)
 tags: dp, atcoder, grid, fase 2
 ---
 
-**Fase 2 · grid** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_h>
+Grade H×W com paredes `#`. Quantos caminhos (só direita/baixo) do canto superior esquerdo ao inferior direito, mod 10⁹+7? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_h).
 
-## Problema
+> Some mod a cada passo.
 
-Grade H×W com paredes `#`. Quantos caminhos (só direita/baixo) do canto superior esquerdo ao inferior direito, mod 10⁹+7?
+## Resolva em passos
 
-- [ ] Resolvi o H sem olhar a solução
-- [ ] Refiz o H do zero uma semana depois
-
-## Antes de abrir a solução
-
-Some mod a cada passo.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i][j]` = nº de caminhos até (i, j).
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[i][j] = dp[i−1][j] + dp[i][j−1]` se a célula é livre, senão 0.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[0][0] = 1`.
 ```
 
 ````solucao
-Solução completa em C++ (O(H·W))
+Código em C++ · O(H·W)
 ```cpp
 // H - Grid 1: caminhos só para direita/baixo, evitando '#'. dp[i][j] = dp[i-1][j] + dp[i][j-1]
 #include <bits/stdc++.h>
@@ -57,15 +53,18 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "tabela", "problema": "grid", "grade": ["...#", ".#..", "...."]}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3 4
@@ -74,9 +73,9 @@ Exemplo 1:
 ....
 ```
 
-saída `3`
+Saída: `3`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 5 2
@@ -87,9 +86,9 @@ Exemplo 2:
 ..
 ```
 
-saída `0`
+Saída: `0`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 5 5
@@ -100,9 +99,9 @@ Exemplo 3:
 ..#..
 ```
 
-saída `24`
+Saída: `24`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 20 20
@@ -128,4 +127,5 @@ Exemplo 4:
 ....................
 ```
 
-saída `345263555`
+Saída: `345263555`
+````

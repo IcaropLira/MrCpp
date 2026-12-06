@@ -1,40 +1,36 @@
 ---
 title: X — Tower
-summary: Ordenar por troca + mochila. N blocos com peso w, resistência s e valor v.
+summary: Ordenar por troca + mochila.
 status: done
 complexity: O(N·S)
 tags: dp, atcoder, ordenar por troca + mochila, fase 4
 ---
 
-**Fase 4 · ordenar por troca + mochila** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_x>
+N blocos com peso w, resistência s e valor v. Empilhe alguns de modo que cada bloco suporte o peso acima dele (≤ s). Maximize o valor. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_x).
 
-## Problema
+> Para decidir a ordem, compare duas peças vizinhas e veja quando a troca não piora: s_i + w_i ≤ s_j + w_j.
 
-N blocos com peso w, resistência s e valor v. Empilhe alguns de modo que cada bloco suporte o peso acima dele (≤ s). Maximize o valor.
+## Resolva em passos
 
-- [ ] Resolvi o X sem olhar a solução
-- [ ] Refiz o X do zero uma semana depois
-
-## Antes de abrir a solução
-
-Para decidir a ordem, compare duas peças vizinhas e veja quando a troca não piora: s_i + w_i ≤ s_j + w_j.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[c]` = melhor valor com peso total c.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 Ordene por `s + w` crescente (argumento de troca); mochila 0/1 aceitando item só se `c ≤ s`: `dp[c + w] = max(dp[c] + v)`.
+```
 
+```solucao
+Base, ordem e resposta
 Resposta `max dp`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N·S))
+Código em C++ · O(N·S)
 ```cpp
 // X - Tower: ordenar por s + w (argumento de troca) e fazer mochila em "carga que ainda aguento".
 // dp[c] = melhor valor com peso total exatamente c empilhado ACIMA do próximo bloco.
@@ -57,9 +53,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3
@@ -68,9 +67,9 @@ Exemplo 1:
 3 1 40
 ```
 
-saída `50`
+Saída: `50`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 4
@@ -80,9 +79,9 @@ Exemplo 2:
 1 6 10
 ```
 
-saída `40`
+Saída: `40`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 5
@@ -93,9 +92,9 @@ Exemplo 3:
 1 10000 1000000000
 ```
 
-saída `5000000000`
+Saída: `5000000000`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 8
@@ -109,4 +108,5 @@ Exemplo 4:
 4 5 5
 ```
 
-saída `22`
+Saída: `22`
+````

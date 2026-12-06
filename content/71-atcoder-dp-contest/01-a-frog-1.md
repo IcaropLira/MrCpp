@@ -1,40 +1,36 @@
 ---
 title: A — Frog 1
-summary: Prefixo linear. N pedras com alturas h; o sapo começa na 1 e pula para i+1 ou i+2 pagando |h_i − h_j|.
+summary: Prefixo linear.
 status: done
 complexity: O(N)
 tags: dp, atcoder, prefixo linear, fase 1
 ---
 
-**Fase 1 · prefixo linear** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_a>
+N pedras com alturas h; o sapo começa na 1 e pula para i+1 ou i+2 pagando |h_i − h_j|. Qual o custo mínimo até a pedra N? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_a).
 
-## Problema
+> Pergunte "de onde eu posso ter vindo para chegar em i?" — só há duas pedras possíveis.
 
-N pedras com alturas h; o sapo começa na 1 e pula para i+1 ou i+2 pagando |h_i − h_j|. Qual o custo mínimo até a pedra N?
+## Resolva em passos
 
-- [ ] Resolvi o A sem olhar a solução
-- [ ] Refiz o A do zero uma semana depois
-
-## Antes de abrir a solução
-
-Pergunte "de onde eu posso ter vindo para chegar em i?" — só há duas pedras possíveis.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i]` = custo mínimo para chegar na pedra i.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 A última decisão é o último pulo: `dp[i] = min(dp[i−1] + |h_i − h_{i−1}|, dp[i−2] + |h_i − h_{i−2}|)`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[1] = 0`; resposta `dp[N]`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N))
+Código em C++ · O(N)
 ```cpp
 // A - Frog 1: dp[i] = custo mínimo para chegar na pedra i
 #include <bits/stdc++.h>
@@ -54,43 +50,45 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "tabela", "problema": "sapo", "h": [10, 30, 40, 20], "k": 2}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 4
 10 30 40 20
 ```
 
-saída `30`
+Saída: `30`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 2
 10 10
 ```
 
-saída `0`
+Saída: `0`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 6
 30 10 60 10 60 50
 ```
 
-saída `40`
-
-## Confira
+Saída: `40`
+````
 
 ```quiz
-{"perguntas": [{"p": "Qual é a complexidade se o sapo pudesse pular até K pedras (problema B)?", "opcoes": ["O(N)", "O(N·K)", "O(N²)", "O(K²)"], "certa": 1, "explicacao": "Cada um dos N estados olha K anteriores."}]}
+{"titulo": "Confira", "perguntas": [{"p": "Qual é a complexidade se o sapo pudesse pular até K pedras (problema B)?", "opcoes": ["O(N)", "O(N·K)", "O(N²)", "O(K²)"], "certa": 1, "explicacao": "Cada um dos N estados olha K anteriores."}]}
 ```

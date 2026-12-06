@@ -36,7 +36,7 @@ export default function TopicPage() {
           if (!items.length) return null;
           const scope = `${section.slug}/${topic.slug}`;
           const ok = items.filter((t) => readCheck(checkKey(scope, t))).length;
-          return <div className="progress-box"><span>Progresso deste módulo</span><div className="bar2"><span style={{ width: `${(ok / items.length) * 100}%` }} /></div><b>{ok}/{items.length}</b></div>;
+          return <div className={`progress-box ${ok === items.length ? 'complete' : ''}`} role="progressbar" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={ok} aria-label="Progresso deste módulo"><i style={{ width: `${(ok / items.length) * 100}%` }} /><span>{ok === items.length ? 'Módulo concluído' : `${ok} de ${items.length} itens marcados neste módulo`}</span></div>;
         })()}
         <Markdown scope={`${section.slug}/${topic.slug}`}>{topic.body}</Markdown>
         <nav className="pn">

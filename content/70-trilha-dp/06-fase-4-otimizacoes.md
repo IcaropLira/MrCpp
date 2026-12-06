@@ -1,43 +1,39 @@
 ---
 title: Fase 4 — Otimizações
-summary: Reconheça a assinatura na recorrência — prefix sums, BIT/segtree, fila monotônica, CHT/Li Chao, D&C, Knuth, Aliens, SOS, matriz e bitset.
+summary: A recorrência está certa mas é lenta. Cada otimização deixa uma assinatura na fórmula — aprenda a reconhecê-la de olho.
 status: done
 complexity: 6–8 semanas
 tags: dp, estudo, cht, li chao, divide and conquer, knuth, aliens, sos, otimização, fase 4
 ---
 
-Você já acha a recorrência certa; agora ela é lenta demais. Cada otimização tem uma **assinatura** na fórmula. Treine reconhecê-la só de olhar a recorrência.
+Você já acha a recorrência; agora ela não passa no tempo. Cada técnica tem uma **assinatura** na fórmula. O treino desta fase é bater o olho na recorrência e saber qual usar.
 
-## Tabela de assinaturas
-
-| Técnica | Assinatura da recorrência | Antes → depois |
+| Se a recorrência é… | use | ganho |
 |---|---|---|
-| Prefix sums | `dp[i] = Σ dp[j]` para j num intervalo | O(nk) → O(n) |
-| BIT / segtree | `dp[i] = max dp[j]` com j satisfazendo uma condição de ordem (`a_j < a_i`) | O(n²) → O(n log n) |
-| Fila monotônica | `dp[i] = min dp[j]` numa janela deslizante [i−k, i) | O(nk) → O(n) |
-| Convex Hull Trick / Li Chao | `dp[i] = min_j (m_j · x_i + b_j)`: retas indexadas por j | O(n²) → O(n) ou O(n log n) |
-| Divide & Conquer | `dp[k][i] = min_{j<i} dp[k−1][j] + C(j, i)`, opt monótono | O(kn²) → O(kn log n) |
-| Knuth | `dp[l][r] = min_m dp[l][m] + dp[m+1][r] + C(l, r)`, `opt[l][r−1] ≤ opt[l][r] ≤ opt[l+1][r]` | O(n³) → O(n²) |
-| Aliens / WQS / Lagrange | "exatamente k grupos" e a resposta é convexa em k | tira a dimensão k: × log C |
-| SOS DP | `f[mask] = Σ a[sub]` para todo sub ⊆ mask | O(3ⁿ) → O(n·2ⁿ) |
-| Exponenciação de matriz | transição linear fixa, n até 10¹⁸ | O(n·s²) → O(s³ log n) |
-| Bitset | subset sum ou mochila booleana | O(nW) → O(nW/64) |
+| soma de `dp[j]` num intervalo de j | somas de prefixo | O(nk) → O(n) |
+| máximo de `dp[j]` com uma condição de ordem (`a_j < a_i`) | BIT ou segtree | O(n²) → O(n log n) |
+| mínimo de `dp[j]` numa janela [i−k, i) | fila monotônica | O(nk) → O(n) |
+| `min_j (m_j·x_i + b_j)` | Convex Hull Trick / Li Chao | O(n²) → O(n) ou O(n log n) |
+| `dp[k][i] = min_{j<i} dp[k−1][j] + C(j, i)`, opt monótono | Divide & Conquer | O(kn²) → O(kn log n) |
+| `dp[l][r] = min_m dp[l][m] + dp[m+1][r] + C(l, r)` | Knuth | O(n³) → O(n²) |
+| "exatamente k grupos", resposta convexa em k | Aliens (WQS) | some a dimensão k |
+| `f[mask] = Σ a[sub]`, sub ⊆ mask | SOS DP | O(3ⁿ) → O(n·2ⁿ) |
+| transição linear fixa, n até 10¹⁸ | exponenciação de matriz | O(s³ log n) |
+| mochila só de sim/não | bitset | ÷ 64 |
 
 ## Convex Hull Trick
 
-Expanda o produto: `dp[j] + (s_i − s_j)²` vira `(dp[j] + s_j²) − 2·s_j·s_i + s_i²`. O termo cruzado `s_j · s_i` é o sinal de CHT: cada j vira uma **reta** de inclinação `−2s_j` e intercepto `dp[j] + s_j²`, e `dp[i]` é o mínimo dessas retas no ponto `x = s_i`.
-
-Arraste a consulta e veja qual reta vence. As tracejadas nunca são o mínimo: o deque as descarta.
+Expanda o quadrado: `dp[j] + (s_i − s_j)²` vira `(dp[j] + s_j²) − 2s_j·s_i + s_i²`. O termo cruzado `s_j·s_i` é a assinatura: cada j vira uma **reta** de inclinação `−2s_j`, e `dp[i]` é o mínimo dessas retas em `x = s_i`. Arraste a consulta; as retas tracejadas nunca são o mínimo e o deque as descarta.
 
 ```viz
 {"tipo": "cht", "retas": [[3, -2], [1, 4], [-1, 9], [0.5, 6], [-2, 17]]}
 ```
 
 ```cpp
-// mínimo; inclinações inseridas em ordem decrescente e consultas x crescentes
+// mínimo; inclinações decrescentes na inserção e consultas x crescentes
 struct Line { long long m, b; long long at(long long x) const { return m * x + b; } };
 deque<Line> hull;
-bool bad(const Line& a, const Line& b, const Line& c) {        // b é inútil entre a e c?
+bool bad(const Line& a, const Line& b, const Line& c) {
     return (__int128)(c.b - a.b) * (a.m - b.m) <= (__int128)(b.b - a.b) * (a.m - c.m);
 }
 void add(Line l) {
@@ -50,96 +46,83 @@ long long query(long long x) {
 }
 ```
 
-Sem monotonicidade (consultas em ordem qualquer): busca binária no envelope ou **Li Chao tree** (veja [Convex Hull Trick](/dp-avancada/convex-hull-trick)).
+Sem monotonicidade nas consultas, use busca binária no envelope ou a [Li Chao tree](/dp-avancada/convex-hull-trick).
 
-## Divide & Conquer
+## Divide & Conquer e Knuth
 
-Se `opt(i)` (o j que minimiza) é monótono em i, calcule `opt` do meio e recurse nas metades com faixas restritas:
+Os dois dependem de o ponto ótimo `opt` andar sempre para o mesmo lado. Isso vale quando o custo satisfaz a **desigualdade quadrangular**: `C(a, c) + C(b, d) ≤ C(a, d) + C(b, c)` para a ≤ b ≤ c ≤ d.
+
+> Na prova, não prove: escreva a DP lenta, imprima a tabela `opt` e veja se ela é monótona.
 
 ```cpp
-void solve(int l, int r, int optl, int optr) {      // calcula cur[l..r]
+void solve(int l, int r, int optl, int optr) {           // calcula cur[l..r]
     if (l > r) return;
-    int m = (l + r) / 2; pair<long long,int> best = {LLONG_MAX, -1};
+    int m = (l + r) / 2; pair<long long, int> best = {LLONG_MAX, -1};
     for (int j = optl; j <= min(m, optr); j++) best = min(best, {prv[j] + C(j, m), j});
     cur[m] = best.first;
-    solve(l, m - 1, optl, best.second); solve(m + 1, r, best.second, optr);
+    solve(l, m - 1, optl, best.second);
+    solve(m + 1, r, best.second, optr);
 }
 ```
 
-## Como saber se o opt é monótono (D&C e Knuth)
+Knuth restringe `opt[l][r−1] ≤ opt[l][r] ≤ opt[l+1][r]`; veja o [template](/complementos-dp/knuth).
 
-A condição suficiente é o custo C satisfazer a **desigualdade quadrangular**: `C(a, c) + C(b, d) ≤ C(a, d) + C(b, c)` para a ≤ b ≤ c ≤ d. Na prática de prova: escreva a DP lenta, **imprima a tabela opt** e veja se ela é monótona. Se for, aplique.
+## Aliens trick
 
-## Aliens trick (WQS)
+Com "exatamente k grupos" e resposta convexa em k, cobre uma multa λ por grupo, resolva sem a dimensão k e faça busca binária em λ até a solução ótima usar k grupos. [Template](/complementos-dp/aliens-trick).
 
-"Exatamente k grupos" com resposta convexa em k: troque a restrição por uma penalidade λ por grupo, resolva sem a dimensão k e faça busca binária em λ até a solução ótima usar k grupos. Veja [Aliens trick](/complementos-dp/aliens-trick).
-
-## Exemplo resolvido: Frog 3
-
-`dp[i] = min_j dp[j] + (h_i − h_j)² + C`, alturas crescentes.
+## Exemplos
 
 ```solucao
-Solução
-Reta j: `m = −2h_j`, `b = dp[j] + h_j²`. Então `dp[i] = min_j (m·h_i + b) + h_i² + C`. Inclinações decrescem (h cresce) e as consultas `x = h_i` crescem: deque, O(n). Use `__int128` na comparação de retas.
+Frog 3: dp[i] = min_j dp[j] + (h_i − h_j)² + C, alturas crescentes
+Reta j: `m = −2h_j`, `b = dp[j] + h_j²`, e `dp[i] = min(m·h_i + b) + h_i² + C`. As inclinações caem e as consultas crescem: deque, O(n). Use `__int128` ao comparar retas.
 ```
-
-## Exemplo resolvido: janela deslizante
-
-`dp[i] = a_i + min_{i−k ≤ j < i} dp[j]` (CF 1077F2 tem essa forma em cada camada).
 
 ```solucao
-Solução
-Mantenha um deque de índices com dp crescente: ao entrar j, remova do fim quem tem dp ≥ dp[j]; antes de usar, remova da frente quem saiu da janela. A frente é o mínimo. O(n) por camada.
+Janela: dp[i] = a_i + min_{i−k ≤ j < i} dp[j]
+Deque de índices com dp crescente. Ao entrar j, tire do fim quem tem dp ≥ dp[j]; antes de consultar, tire da frente quem saiu da janela. A frente é o mínimo. O(n). É a forma de cada camada do CF 1077F2.
 ```
 
-## Lições-chave
+Sempre guarde a versão O(n²) para um **stress test** contra a otimizada — e mantenha um template limpo e testado de cada técnica.
 
-- Expanda o produto. Termo cruzado `f(j)·g(i)` ⇒ CHT.
-- Implemente cada técnica uma vez do zero e guarde um template limpo e testado.
-- Sempre tenha a versão O(n²) para comparar com a otimizada em testes aleatórios (**stress test**).
+## Problemas
 
-## Treino
-
-- [ ] AtCoder DP [Q Flowers](/atcoder-dp-contest/q-flowers)
-- [ ] AtCoder DP [W Intervals](/atcoder-dp-contest/w-intervals)
-- [ ] AtCoder DP [X Tower](/atcoder-dp-contest/x-tower)
-- [ ] AtCoder DP [Y Grid 2](/atcoder-dp-contest/y-grid-2)
-- [ ] AtCoder DP [Z Frog 3](/atcoder-dp-contest/z-frog-3)
-- [ ] CSES [Projects](https://cses.fi/problemset/task/1140)
-- [ ] CSES [Monster Game I](https://cses.fi/problemset/task/2084) e [II](https://cses.fi/problemset/task/2085)
-- [ ] CSES [Subarray Squares](https://cses.fi/problemset/task/2086)
-- [ ] CSES [Houses and Schools](https://cses.fi/problemset/task/2087)
-- [ ] CSES [Knuth Division](https://cses.fi/problemset/task/2088)
-- [ ] CSES [Bit Problem](https://cses.fi/problemset/task/1654)
-- [ ] Codeforces [1077F2 Pictures with Kittens (hard)](https://codeforces.com/problemset/problem/1077/F2)
-- [ ] Codeforces [755F PolandBall and Gifts](https://codeforces.com/problemset/problem/755/F)
-- [ ] Codeforces [319C Kalila and Dimna](https://codeforces.com/problemset/problem/319/C)
-- [ ] Codeforces [1083E The Fair Nut and Rectangles](https://codeforces.com/problemset/problem/1083/E)
-- [ ] Codeforces [631E Product Sum](https://codeforces.com/problemset/problem/631/E)
-- [ ] APIO 2010 Commando e APIO 2014 Split the Sequence ([oj.uz](https://oj.uz))
-- [ ] Codeforces [321E Ciel and Gondolas](https://codeforces.com/problemset/problem/321/E)
-- [ ] Codeforces [868F Yet Another Minimization Problem](https://codeforces.com/problemset/problem/868/F)
-- [ ] Codeforces [833B The Bakery](https://codeforces.com/problemset/problem/833/B)
-- [ ] UVa 10003 Cutting Sticks (Knuth)
-- [ ] Codeforces [739E Gosha is hunting](https://codeforces.com/problemset/problem/739/E)
-- [ ] IOI 2016 Aliens ([oj.uz](https://oj.uz))
-- [ ] Codeforces [165E Compatible Numbers](https://codeforces.com/problemset/problem/165/E)
-- [ ] Codeforces [449D Jzzhu and Numbers](https://codeforces.com/problemset/problem/449/D)
-- [ ] Codeforces [383E Vowels](https://codeforces.com/problemset/problem/383/E)
-
-## Você passa quando…
-
-- [ ] Reconheço CHT, D&C, Knuth e Aliens só olhando a recorrência
-- [ ] Tenho templates testados de CHT, Li Chao, SOS e exponenciação de matriz
+- [ ] [Q — Flowers](/atcoder-dp-contest/q-flowers)
+- [ ] [W — Intervals](/atcoder-dp-contest/w-intervals)
+- [ ] [X — Tower](/atcoder-dp-contest/x-tower)
+- [ ] [Y — Grid 2](/atcoder-dp-contest/y-grid-2)
+- [ ] [Z — Frog 3](/atcoder-dp-contest/z-frog-3)
+- [ ] [Projects](https://cses.fi/problemset/task/1140) — DP + busca binária
+- [ ] [Monster Game I](https://cses.fi/problemset/task/2084) — CHT monotônico
+- [ ] [Monster Game II](https://cses.fi/problemset/task/2085) — CHT sem monotonicidade
+- [ ] [Subarray Squares](https://cses.fi/problemset/task/2086) — D&C
+- [ ] [Houses and Schools](https://cses.fi/problemset/task/2087) — D&C
+- [ ] [Knuth Division](https://cses.fi/problemset/task/2088) — Knuth
+- [ ] [Bit Problem](https://cses.fi/problemset/task/1654) — SOS
+- [ ] [1077F2 Pictures with Kittens](https://codeforces.com/problemset/problem/1077/F2) — fila monotônica
+- [ ] [755F PolandBall and Gifts](https://codeforces.com/problemset/problem/755/F) — bitset
+- [ ] [319C Kalila and Dimna](https://codeforces.com/problemset/problem/319/C) — CHT
+- [ ] [1083E The Fair Nut and Rectangles](https://codeforces.com/problemset/problem/1083/E) — CHT
+- [ ] [631E Product Sum](https://codeforces.com/problemset/problem/631/E) — CHT / Li Chao
+- [ ] [APIO 2010 Commando](https://oj.uz) — CHT
+- [ ] [APIO 2014 Split the Sequence](https://oj.uz) — CHT
+- [ ] [321E Ciel and Gondolas](https://codeforces.com/problemset/problem/321/E) — D&C
+- [ ] [868F Yet Another Minimization Problem](https://codeforces.com/problemset/problem/868/F) — D&C com custo estilo Mo
+- [ ] [833B The Bakery](https://codeforces.com/problemset/problem/833/B) — D&C ou segtree
+- [ ] UVa 10003 Cutting Sticks — Knuth
+- [ ] [739E Gosha is hunting](https://codeforces.com/problemset/problem/739/E) — Aliens
+- [ ] [IOI 2016 Aliens](https://oj.uz) — o problema que deu nome à técnica
+- [ ] [165E Compatible Numbers](https://codeforces.com/problemset/problem/165/E) — SOS
+- [ ] [449D Jzzhu and Numbers](https://codeforces.com/problemset/problem/449/D) — SOS + inclusão-exclusão
+- [ ] [383E Vowels](https://codeforces.com/problemset/problem/383/E) — SOS + inclusão-exclusão
 
 ```quiz
 {"titulo": "Reconheça a otimização", "perguntas": [
- {"p": "dp[i] = min_{j<i} dp[j] + a_j · b_i", "opcoes": ["Prefix sums", "Convex Hull Trick", "Knuth", "SOS"], "certa": 1, "explicacao": "Reta de inclinação a_j e intercepto dp[j], consultada em x = b_i."},
- {"p": "dp[i] = max{dp[j] : j < i, a_j < a_i} + w_i", "opcoes": ["BIT/segtree de máximo indexada por a", "Fila monotônica", "Matriz", "Aliens"], "certa": 0, "explicacao": "Condição de ordem sobre a: consulta de prefixo numa BIT comprimida por valor."},
- {"p": "dp[i] = min_{i−k ≤ j < i} dp[j] + c_i", "opcoes": ["CHT", "Fila monotônica", "D&C", "Bitset"], "certa": 1, "explicacao": "Mínimo numa janela que desliza: deque."},
- {"p": "dp[l][r] = min_m dp[l][m] + dp[m+1][r] + soma(l, r)", "opcoes": ["Knuth", "CHT", "SOS", "Prefix sums"], "certa": 0, "explicacao": "Intervalos com custo que satisfaz a desigualdade quadrangular: opt[l][r−1] ≤ opt[l][r] ≤ opt[l+1][r]."},
- {"p": "\"Divida em exatamente k blocos\" e a resposta é convexa em k; n, k ≤ 10⁵.", "opcoes": ["D&C em cada camada", "Aliens trick", "Bitmask", "Matriz"], "certa": 1, "explicacao": "Penalize cada bloco com λ e faça busca binária: some a dimensão k."},
- {"p": "Para cada mask, somar a[sub] sobre todas as submáscaras, n = 20.", "opcoes": ["Iterar submáscaras (3ⁿ)", "SOS DP (n·2ⁿ)", "Segtree", "CHT"], "certa": 1, "explicacao": "3²⁰ ≈ 3,5·10⁹ é lento; SOS faz 20·2²⁰ ≈ 2·10⁷."},
- {"p": "Subset sum com n = 10⁴ e soma até 10⁵, só sim/não.", "opcoes": ["bitset: b |= b << x", "CHT", "Knuth", "Matriz"], "certa": 0, "explicacao": "Mochila booleana: cada item é um shift-or, O(nW/64)."}
+ {"p": "dp[i] = min_{j<i} dp[j] + a_j · b_i", "opcoes": ["Somas de prefixo", "Convex Hull Trick", "Knuth", "SOS"], "certa": 1, "explicacao": "Reta de inclinação a_j e intercepto dp[j], consultada em x = b_i."},
+ {"p": "dp[i] = max{dp[j] : j < i, a_j < a_i} + w_i", "opcoes": ["BIT de máximo indexada por a", "Fila monotônica", "Matriz", "Aliens"], "certa": 0, "explicacao": "Condição de ordem sobre a: consulta de prefixo numa BIT comprimida."},
+ {"p": "dp[i] = min_{i−k ≤ j < i} dp[j] + c_i", "opcoes": ["CHT", "Fila monotônica", "D&C", "Bitset"], "certa": 1, "explicacao": "Mínimo numa janela que desliza."},
+ {"p": "dp[l][r] = min_m dp[l][m] + dp[m+1][r] + soma(l, r)", "opcoes": ["Knuth", "CHT", "SOS", "Somas de prefixo"], "certa": 0, "explicacao": "Intervalos com custo quadrangular: opt[l][r−1] ≤ opt[l][r] ≤ opt[l+1][r]."},
+ {"p": "Exatamente k blocos, resposta convexa em k, n e k até 10⁵.", "opcoes": ["D&C por camada", "Aliens trick", "Bitmask", "Matriz"], "certa": 1, "explicacao": "A multa λ por bloco elimina a dimensão k."},
+ {"p": "Para cada mask, somar a[sub] sobre as submáscaras, n = 20.", "opcoes": ["Percorrer submáscaras (3ⁿ)", "SOS DP (n·2ⁿ)", "Segtree", "CHT"], "certa": 1, "explicacao": "3²⁰ ≈ 3,5·10⁹; SOS faz 20·2²⁰ ≈ 2·10⁷."}
 ]}
 ```

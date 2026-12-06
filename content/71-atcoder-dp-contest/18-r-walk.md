@@ -1,40 +1,36 @@
 ---
 title: R — Walk
-summary: Exponenciação de matriz. Grafo dirigido por matriz de adjacência (N ≤ 50).
+summary: Exponenciação de matriz.
 status: done
 complexity: O(N³ log K)
 tags: dp, atcoder, exponenciação de matriz, fase 3
 ---
 
-**Fase 3 · exponenciação de matriz** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_r>
+Grafo dirigido por matriz de adjacência (N ≤ 50). Quantos caminhos de comprimento K (até 10¹⁸), mod 10⁹+7? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_r).
 
-## Problema
+> Transição linear que não depende de k + K gigante ⇒ matriz.
 
-Grafo dirigido por matriz de adjacência (N ≤ 50). Quantos caminhos de comprimento K (até 10¹⁸), mod 10⁹+7?
+## Resolva em passos
 
-- [ ] Resolvi o R sem olhar a solução
-- [ ] Refiz o R do zero uma semana depois
-
-## Antes de abrir a solução
-
-Transição linear que não depende de k + K gigante ⇒ matriz.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `ways_k[u][v]` = caminhos de tamanho k de u a v.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `ways_{k+1} = ways_k · A` ⇒ `ways_K = A^K`.
+```
 
+```solucao
+Base, ordem e resposta
 Resposta = soma de todas as entradas de A^K.
 ```
 
 ````solucao
-Solução completa em C++ (O(N³ log K))
+Código em C++ · O(N³ log K)
 ```cpp
 // R - Walk: caminhos de tamanho K = soma de todas as entradas de A^K. Exponenciação de matriz.
 #include <bits/stdc++.h>
@@ -63,9 +59,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 4 2
@@ -75,9 +74,9 @@ Exemplo 1:
 1 0 0 0
 ```
 
-saída `6`
+Saída: `6`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 3 3
@@ -86,9 +85,9 @@ Exemplo 2:
 0 0 0
 ```
 
-saída `3`
+Saída: `3`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 6 2
@@ -100,13 +99,14 @@ Exemplo 3:
 0 0 0 0 0 0
 ```
 
-saída `1`
+Saída: `1`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 1 1
 0
 ```
 
-saída `0`
+Saída: `0`
+````

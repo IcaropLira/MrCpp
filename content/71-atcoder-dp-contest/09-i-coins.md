@@ -1,40 +1,36 @@
 ---
 title: I — Coins
-summary: Probabilidade. N moedas (N ímpar), a moeda i dá cara com probabilidade p_i.
+summary: Probabilidade.
 status: done
 complexity: O(N²)
 tags: dp, atcoder, probabilidade, fase 3
 ---
 
-**Fase 3 · probabilidade** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_i>
+N moedas (N ímpar), a moeda i dá cara com probabilidade p_i. Probabilidade de sair mais caras que coroas. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_i).
 
-## Problema
+> É a mochila de "quantas caras", com probabilidades em vez de contagens. Imprima com 10 casas.
 
-N moedas (N ímpar), a moeda i dá cara com probabilidade p_i. Probabilidade de sair mais caras que coroas.
+## Resolva em passos
 
-- [ ] Resolvi o I sem olhar a solução
-- [ ] Refiz o I do zero uma semana depois
-
-## Antes de abrir a solução
-
-É a mochila de "quantas caras", com probabilidades em vez de contagens. Imprima com 10 casas.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i][j]` = probabilidade de, nas i primeiras moedas, sair exatamente j caras.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[i][j] = dp[i−1][j−1]·p_i + dp[i−1][j]·(1 − p_i)`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[0][0] = 1`; resposta `Σ_{j > N/2} dp[N][j]`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N²))
+Código em C++ · O(N²)
 ```cpp
 // I - Coins: probabilidade de mais caras que coroas. dp[j] = prob. de j caras após i moedas
 #include <bits/stdc++.h>
@@ -56,31 +52,35 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3
 0.30 0.60 0.80
 ```
 
-saída `0.612`
+Saída: `0.612`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 1
 0.50
 ```
 
-saída `0.5`
+Saída: `0.5`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 5
 0.42 0.01 0.42 0.99 0.42
 ```
 
-saída `0.3821815872`
+Saída: `0.3821815872`
+````

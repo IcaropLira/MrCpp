@@ -37,23 +37,50 @@ function CodeBox({ children }: { children: ReactNode }) {
 function Solucao({ titulo, corpo, scope }: { titulo: string; corpo: string; scope: string }) {
   return (
     <details className="solucao">
-      <summary><span>{titulo}</span><small>tente antes · clique para abrir</small></summary>
+      <summary><span className="sol-title">{titulo}</span><span className="sol-hint">abrir</span></summary>
       <div className="solucao-body"><Markdown scope={scope}>{corpo}</Markdown></div>
     </details>
   );
 }
 
-function TaskItem({ text, scope, children }: { text: string; scope: string; children: ReactNode }) {
+const JUDGES: [RegExp, string][] = [
+  [/codeforces\.com/, 'Codeforces'], [/cses\.fi/, 'CSES'], [/atcoder\.jp|^\/atcoder-dp-contest/, 'AtCoder'],
+  [/leetcode\.com/, 'LeetCode'], [/oj\.uz/, 'oj.uz'],
+];
+
+function firstHref(node: HastNode | undefined): string {
+  if (!node) return '';
+  if (node.tagName === 'a') return String(node.properties?.href ?? '');
+  for (const c of node.children ?? []) { const h = firstHref(c); if (h) return h; }
+  return '';
+}
+
+function TaskItem({ node, scope, children }: { node?: HastNode; scope: string; children: ReactNode }) {
   useProgressTick();
-  const key = checkKey(scope, text);
+  const key = checkKey(scope, textOf(node));
   const on = readCheck(key);
+  const href = firstHref(node);
+  const judge = JUDGES.find(([re]) => re.test(href))?.[1];
   return (
-    <li className={`task ${on ? 'done' : ''}`}>
+    <li className={`task ${on ? 'done' : ''} ${judge ? 'problem' : ''}`}>
       <label>
         <input type="checkbox" checked={on} onChange={(e) => writeCheck(key, e.target.checked)} />
-        <span>{children}</span>
+        {judge && <span className="judge">{judge}</span>}
+        <span className="task-text">{children}</span>
       </label>
     </li>
+  );
+}
+
+function TaskList({ node, scope, children }: { node?: HastNode; scope: string; children: ReactNode }) {
+  useProgressTick();
+  const items = (node?.children ?? []).filter((c) => c.tagName === 'li');
+  const ok = items.filter((li) => readCheck(checkKey(scope, textOf(li)))).length;
+  return (
+    <div className={`tasklist ${ok === items.length && items.length ? 'complete' : ''}`}>
+      {items.length > 2 && <div className="tasklist-head"><span>{ok === items.length ? 'Lista concluída' : `${ok} de ${items.length}`}</span><i style={{ width: `${(ok / items.length) * 100}%` }} /></div>}
+      <ul>{children}</ul>
+    </div>
   );
 }
 
@@ -76,9 +103,14 @@ export default function Markdown({ children, scope = 'global' }: { children: str
             return <CodeBox>{kids}</CodeBox>;
           },
           li: ({ node, className, children: kids }: ComponentPropsWithoutRef<'li'> & { node?: HastNode }) => {
-            if (className?.includes('task-list-item')) return <TaskItem text={textOf(node)} scope={scope}>{stripCheckbox(kids)}</TaskItem>;
+            if (className?.includes('task-list-item')) return <TaskItem node={node} scope={scope}>{stripCheckbox(kids)}</TaskItem>;
             return <li className={className}>{kids}</li>;
           },
+          ul: ({ node, className, children: kids }: ComponentPropsWithoutRef<'ul'> & { node?: HastNode }) => {
+            if (className?.includes('contains-task-list')) return <TaskList node={node} scope={scope}>{kids}</TaskList>;
+            return <ul className={className}>{kids}</ul>;
+          },
+          blockquote: ({ children: kids }: ComponentPropsWithoutRef<'blockquote'>) => <aside className="callout">{kids}</aside>,
           a: ({ href, children: kids }: ComponentPropsWithoutRef<'a'>) => {
             const ext = !!href && /^https?:/.test(href);
             if (href && href.startsWith('/')) return <Link to={href}>{kids}</Link>;

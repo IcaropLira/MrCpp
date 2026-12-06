@@ -1,40 +1,36 @@
 ---
 title: B — Frog 2
-summary: Prefixo linear com k transições. Igual ao Frog 1, mas o sapo pode pular de i para qualquer i+1, …, i+K (K ≤ 100).
+summary: Prefixo linear com K transições.
 status: done
 complexity: O(N·K)
 tags: dp, atcoder, prefixo linear com K transições, fase 1
 ---
 
-**Fase 1 · prefixo linear com K transições** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_b>
+Igual ao Frog 1, mas o sapo pode pular de i para qualquer i+1, …, i+K (K ≤ 100). [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_b).
 
-## Problema
+> N·K = 10⁷ passa folgado. Generalize o A trocando o "2" por um laço.
 
-Igual ao Frog 1, mas o sapo pode pular de i para qualquer i+1, …, i+K (K ≤ 100).
+## Resolva em passos
 
-- [ ] Resolvi o B sem olhar a solução
-- [ ] Refiz o B do zero uma semana depois
-
-## Antes de abrir a solução
-
-N·K = 10⁷ passa folgado. Generalize o A trocando o "2" por um laço.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i]` = custo mínimo para chegar em i.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[i] = min_{1≤j≤K, i−j≥1} dp[i−j] + |h_i − h_{i−j}|`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[1] = 0`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N·K))
+Código em C++ · O(N·K)
 ```cpp
 // B - Frog 2: igual ao A, mas vindo de qualquer uma das K anteriores. O(N·K)
 #include <bits/stdc++.h>
@@ -53,46 +49,50 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "tabela", "problema": "sapo", "h": [10, 30, 40, 50, 20], "k": 3}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 5 3
 10 30 40 50 20
 ```
 
-saída `30`
+Saída: `30`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 3 1
 10 20 10
 ```
 
-saída `20`
+Saída: `20`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 2 100
 10 10
 ```
 
-saída `0`
+Saída: `0`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 10 4
 40 10 20 70 80 10 20 70 80 60
 ```
 
-saída `40`
+Saída: `40`
+````
