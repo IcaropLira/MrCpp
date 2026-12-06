@@ -1,40 +1,36 @@
 ---
 title: N — Slimes
-summary: Intervalos. N slimes em fila com tamanhos a; juntar dois vizinhos custa a soma dos tamanhos.
+summary: Intervalos.
 status: done
 complexity: O(N³)
 tags: dp, atcoder, intervalos, fase 2
 ---
 
-**Fase 2 · intervalos** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_n>
+N slimes em fila com tamanhos a; juntar dois vizinhos custa a soma dos tamanhos. Custo mínimo para juntar todos. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_n).
 
-## Problema
+> A última fusão divide o intervalo em duas partes independentes. Knuth leva a O(N²).
 
-N slimes em fila com tamanhos a; juntar dois vizinhos custa a soma dos tamanhos. Custo mínimo para juntar todos.
+## Resolva em passos
 
-- [ ] Resolvi o N sem olhar a solução
-- [ ] Refiz o N do zero uma semana depois
-
-## Antes de abrir a solução
-
-A última fusão divide o intervalo em duas partes independentes. Knuth leva a O(N²).
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[l][r]` = custo mínimo para juntar a[l..r] num só.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[l][r] = min_{l≤m<r} dp[l][m] + dp[m+1][r] + soma(l, r)`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[i][i] = 0`; tamanho crescente.
 ```
 
 ````solucao
-Solução completa em C++ (O(N³))
+Código em C++ · O(N³)
 ```cpp
 // N - Slimes: DP de intervalos. dp[l][r] = custo mínimo para juntar a[l..r] em um só
 // dp[l][r] = min_{l<=m<r} dp[l][m] + dp[m+1][r] + soma(l, r)
@@ -58,46 +54,50 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "tabela", "problema": "intervalos", "a": [10, 20, 30, 40]}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 4
 10 20 30 40
 ```
 
-saída `190`
+Saída: `190`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 5
 10 10 10 10 10
 ```
 
-saída `120`
+Saída: `120`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 3
 1000000000 1000000000 1000000000
 ```
 
-saída `5000000000`
+Saída: `5000000000`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 6
 7 6 8 6 1 1
 ```
 
-saída `68`
+Saída: `68`
+````

@@ -1,40 +1,36 @@
 ---
 title: L — Deque
-summary: Intervalos + minimax. Sequência a; dois jogadores alternam retirando um elemento de uma das pontas e somando a seus pontos.
+summary: Intervalos + minimax.
 status: done
 complexity: O(N²)
 tags: dp, atcoder, intervalos + minimax, fase 2
 ---
 
-**Fase 2 · intervalos + minimax** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_l>
+Sequência a; dois jogadores alternam retirando um elemento de uma das pontas e somando a seus pontos. X − Y com jogo ótimo? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_l).
 
-## Problema
+> Guardar a **diferença** a partir de quem joga elimina a dimensão "de quem é a vez".
 
-Sequência a; dois jogadores alternam retirando um elemento de uma das pontas e somando a seus pontos. X − Y com jogo ótimo?
+## Resolva em passos
 
-- [ ] Resolvi o L sem olhar a solução
-- [ ] Refiz o L do zero uma semana depois
-
-## Antes de abrir a solução
-
-Guardar a **diferença** a partir de quem joga elimina a dimensão "de quem é a vez".
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[l][r]` = (pontos de quem joga) − (do outro) no trecho a[l..r].
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[l][r] = max(a_l − dp[l+1][r], a_r − dp[l][r−1])`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[i][i] = a_i`; itere por tamanho crescente.
 ```
 
 ````solucao
-Solução completa em C++ (O(N²))
+Código em C++ · O(N²)
 ```cpp
 // L - Deque: minimax em intervalo. dp[l][r] = (pontos de quem joga) − (pontos do outro) em a[l..r]
 #include <bits/stdc++.h>
@@ -55,49 +51,53 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (5) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 4
 10 80 90 30
 ```
 
-saída `10`
+Saída: `10`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 3
 10 100 10
 ```
 
-saída `-80`
+Saída: `-80`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 1
 10
 ```
 
-saída `10`
+Saída: `10`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 10
 1000000000 1 1000000000 1 1000000000 1 1000000000 1 1000000000 1
 ```
 
-saída `4999999995`
+Saída: `4999999995`
 
-Exemplo 5:
+**Exemplo 5**
 
 ```text
 6
 4 2 9 7 1 5
 ```
 
-saída `2`
+Saída: `2`
+````

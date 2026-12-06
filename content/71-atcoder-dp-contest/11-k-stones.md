@@ -1,40 +1,36 @@
 ---
 title: K — Stones
-summary: Jogos (vitória/derrota). Conjunto A de N inteiros e uma pilha de K pedras.
+summary: Jogos (vitória/derrota).
 status: done
 complexity: O(N·K)
 tags: dp, atcoder, jogos (vitória/derrota), fase 2
 ---
 
-**Fase 2 · jogos (vitória/derrota)** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_k>
+Conjunto A de N inteiros e uma pilha de K pedras. Cada jogador remove a_i pedras de uma vez; quem não puder jogar perde. Quem ganha? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_k).
 
-## Problema
+> Estado vencedor = existe jogada para um estado perdedor.
 
-Conjunto A de N inteiros e uma pilha de K pedras. Cada jogador remove a_i pedras de uma vez; quem não puder jogar perde. Quem ganha?
+## Resolva em passos
 
-- [ ] Resolvi o K sem olhar a solução
-- [ ] Refiz o K do zero uma semana depois
-
-## Antes de abrir a solução
-
-Estado vencedor = existe jogada para um estado perdedor.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `win[k]` = quem joga com k pedras vence?
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `win[k] = existe a ∈ A, a ≤ k, com !win[k − a]`.
+```
 
+```solucao
+Base, ordem e resposta
 `win[0] = false`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N·K))
+Código em C++ · O(N·K)
 ```cpp
 // K - Stones: jogo. win[k] = quem joga com k pedras vence? Vence se algum movimento leva a derrota do outro.
 #include <bits/stdc++.h>
@@ -51,58 +47,62 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (6) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 2 4
 2 3
 ```
 
-saída `First`
+Saída: `First`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 2 5
 2 3
 ```
 
-saída `Second`
+Saída: `Second`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 2 7
 2 3
 ```
 
-saída `First`
+Saída: `First`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 3 20
 1 2 3
 ```
 
-saída `Second`
+Saída: `Second`
 
-Exemplo 5:
+**Exemplo 5**
 
 ```text
 3 21
 1 2 3
 ```
 
-saída `First`
+Saída: `First`
 
-Exemplo 6:
+**Exemplo 6**
 
 ```text
 1 100000
 1
 ```
 
-saída `Second`
+Saída: `Second`
+````

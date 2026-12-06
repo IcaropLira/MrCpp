@@ -1,40 +1,36 @@
 ---
 title: C — Vacation
-summary: Última escolha no estado. Em cada um dos N dias Taro escolhe uma de três atividades (A, B, C) com felicidades dadas, sem repetir a mesma atividade em dias seguidos.
+summary: Última escolha no estado.
 status: done
 complexity: O(N)
 tags: dp, atcoder, última escolha no estado, fase 2
 ---
 
-**Fase 2 · última escolha no estado** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_c>
+Em cada um dos N dias Taro escolhe uma de três atividades (A, B, C) com felicidades dadas, sem repetir a mesma atividade em dias seguidos. Maximize a felicidade total. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_c).
 
-## Problema
+> A restrição "não repetir" obriga a lembrar a última escolha: ela vira dimensão do estado.
 
-Em cada um dos N dias Taro escolhe uma de três atividades (A, B, C) com felicidades dadas, sem repetir a mesma atividade em dias seguidos. Maximize a felicidade total.
+## Resolva em passos
 
-- [ ] Resolvi o C sem olhar a solução
-- [ ] Refiz o C do zero uma semana depois
-
-## Antes de abrir a solução
-
-A restrição "não repetir" obriga a lembrar a última escolha: ela vira dimensão do estado.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i][x]` = melhor felicidade nos dias 1..i terminando o dia i na atividade x.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[i][x] = v[i][x] + max_{y≠x} dp[i−1][y]`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[0][·] = 0`; resposta `max_x dp[N][x]`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N))
+Código em C++ · O(N)
 ```cpp
 // C - Vacation: a "última escolha" vira dimensão do estado
 // dp[i][c] = melhor felicidade nos dias 0..i fazendo a atividade c no dia i
@@ -56,9 +52,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3
@@ -67,18 +66,18 @@ Exemplo 1:
 30 60 90
 ```
 
-saída `210`
+Saída: `210`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 1
 100 10 1
 ```
 
-saída `100`
+Saída: `100`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 7
@@ -91,4 +90,5 @@ Exemplo 3:
 7 5 1
 ```
 
-saída `46`
+Saída: `46`
+````

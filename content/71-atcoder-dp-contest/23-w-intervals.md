@@ -1,40 +1,36 @@
 ---
 title: W — Intervals
-summary: Dp + segtree com lazy. String binária de tamanho N; M intervalos [l, r] com pontuação a: soma a se houver algum 1 no intervalo.
+summary: DP + segtree com lazy.
 status: done
 complexity: O((N + M) log N)
 tags: dp, atcoder, DP + segtree com lazy, fase 4
 ---
 
-**Fase 4 · DP + segtree com lazy** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_w>
+String binária de tamanho N; M intervalos [l, r] com pontuação a: soma a se houver algum 1 no intervalo. Maximize. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_w).
 
-## Problema
+> "Adicionar a em um intervalo de estados antigos" = range add; "melhor estado anterior" = range max.
 
-String binária de tamanho N; M intervalos [l, r] com pontuação a: soma a se houver algum 1 no intervalo. Maximize.
+## Resolva em passos
 
-- [ ] Resolvi o W sem olhar a solução
-- [ ] Refiz o W do zero uma semana depois
-
-## Antes de abrir a solução
-
-"Adicionar a em um intervalo de estados antigos" = range add; "melhor estado anterior" = range max.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i]` = melhor pontuação com último 1 em i (contando os intervalos que terminam até i).
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 Segtree sobre j = último 1. Ao chegar em i, cada intervalo com r = i soma a em j ∈ [l, i]; `dp[i] = max(seg)`.
+```
 
+```solucao
+Base, ordem e resposta
 Comece com seg[0] = 0 (nenhum 1).
 ```
 
 ````solucao
-Solução completa em C++ (O((N + M) log N))
+Código em C++ · O((N + M) log N)
 ```cpp
 // W - Intervals: t[j] = melhor pontuação com o último '1' em j. Lazy segtree (soma em faixa + máximo).
 #include <bits/stdc++.h>
@@ -68,9 +64,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (5) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 5 3
@@ -79,9 +78,9 @@ Exemplo 1:
 3 5 10
 ```
 
-saída `20`
+Saída: `20`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 3 4
@@ -91,18 +90,18 @@ Exemplo 2:
 3 3 -30
 ```
 
-saída `90`
+Saída: `90`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 1 1
 1 1 -10
 ```
 
-saída `0`
+Saída: `0`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 1 5
@@ -113,9 +112,9 @@ Exemplo 4:
 1 1 1000000000
 ```
 
-saída `5000000000`
+Saída: `5000000000`
 
-Exemplo 5:
+**Exemplo 5**
 
 ```text
 6 8
@@ -129,4 +128,5 @@ Exemplo 5:
 4 6 -7
 ```
 
-saída `10`
+Saída: `10`
+````

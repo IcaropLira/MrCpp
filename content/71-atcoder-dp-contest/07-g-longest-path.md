@@ -1,40 +1,36 @@
 ---
 title: G — Longest Path
-summary: Dp em dag. Grafo dirigido acíclico com N vértices e M arestas.
+summary: DP em DAG.
 status: done
 complexity: O(N + M)
 tags: dp, atcoder, DP em DAG, fase 3
 ---
 
-**Fase 3 · DP em DAG** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_g>
+Grafo dirigido acíclico com N vértices e M arestas. Tamanho (em arestas) do maior caminho. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_g).
 
-## Problema
+> Toda DP é caminho num DAG; aqui o DAG é explícito. Kahn (fila de grau de entrada 0) dá a ordem.
 
-Grafo dirigido acíclico com N vértices e M arestas. Tamanho (em arestas) do maior caminho.
+## Resolva em passos
 
-- [ ] Resolvi o G sem olhar a solução
-- [ ] Refiz o G do zero uma semana depois
-
-## Antes de abrir a solução
-
-Toda DP é caminho num DAG; aqui o DAG é explícito. Kahn (fila de grau de entrada 0) dá a ordem.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[v]` = maior caminho terminando em v.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 Em ordem topológica, para cada aresta u→v: `dp[v] = max(dp[v], dp[u] + 1)`.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[·] = 0`; resposta `max dp`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N + M))
+Código em C++ · O(N + M)
 ```cpp
 // G - Longest Path em DAG: dp[v] = maior caminho começando em v (memo = ordem topológica implícita)
 #include <bits/stdc++.h>
@@ -60,9 +56,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 4 5
@@ -73,9 +72,9 @@ Exemplo 1:
 3 4
 ```
 
-saída `3`
+Saída: `3`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 6 3
@@ -84,9 +83,9 @@ Exemplo 2:
 5 6
 ```
 
-saída `2`
+Saída: `2`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 5 8
@@ -100,4 +99,5 @@ Exemplo 3:
 1 3
 ```
 
-saída `3`
+Saída: `3`
+````

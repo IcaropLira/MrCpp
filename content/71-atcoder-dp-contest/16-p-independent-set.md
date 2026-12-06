@@ -1,40 +1,36 @@
 ---
 title: P — Independent Set
-summary: Dp em árvore. Árvore com N vértices; pinte cada um de branco ou preto sem dois pretos adjacentes.
+summary: DP em árvore.
 status: done
 complexity: O(N)
 tags: dp, atcoder, DP em árvore, fase 3
 ---
 
-**Fase 3 · DP em árvore** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_p>
+Árvore com N vértices; pinte cada um de branco ou preto sem dois pretos adjacentes. Quantas maneiras, mod 10⁹+7? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_p).
 
-## Problema
+> "O que o pai precisa saber do filho?" — só a cor dele.
 
-Árvore com N vértices; pinte cada um de branco ou preto sem dois pretos adjacentes. Quantas maneiras, mod 10⁹+7?
+## Resolva em passos
 
-- [ ] Resolvi o P sem olhar a solução
-- [ ] Refiz o P do zero uma semana depois
-
-## Antes de abrir a solução
-
-"O que o pai precisa saber do filho?" — só a cor dele.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[v][0/1]` = maneiras na subárvore de v com v branco/preto.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[v][0] = Π (dp[c][0] + dp[c][1])`, `dp[v][1] = Π dp[c][0]`.
+```
 
+```solucao
+Base, ordem e resposta
 Folha: (1, 1). Resposta `dp[raiz][0] + dp[raiz][1]`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N))
+Código em C++ · O(N)
 ```cpp
 // P - Independent Set: dp[v][0] branco, dp[v][1] preto (sem pretos vizinhos). Sem recursão.
 #include <bits/stdc++.h>
@@ -60,15 +56,18 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "arvore", "problema": "independente", "arestas": [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6]]}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3
@@ -76,9 +75,9 @@ Exemplo 1:
 2 3
 ```
 
-saída `5`
+Saída: `5`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 4
@@ -87,17 +86,17 @@ Exemplo 2:
 1 4
 ```
 
-saída `9`
+Saída: `9`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 1
 ```
 
-saída `2`
+Saída: `2`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 10
@@ -112,4 +111,5 @@ Exemplo 4:
 1 7
 ```
 
-saída `157`
+Saída: `157`
+````

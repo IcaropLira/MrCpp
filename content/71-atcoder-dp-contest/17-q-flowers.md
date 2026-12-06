@@ -1,40 +1,36 @@
 ---
 title: Q — Flowers
-summary: Dp + estrutura de dados. N flores com alturas distintas h e belezas a.
+summary: DP + estrutura de dados.
 status: done
 complexity: O(N log N)
 tags: dp, atcoder, DP + estrutura de dados, fase 4
 ---
 
-**Fase 4 · DP + estrutura de dados** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_q>
+N flores com alturas distintas h e belezas a. Escolha uma subsequência com alturas crescentes maximizando a soma de belezas. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_q).
 
-## Problema
+> É LIS com pesos. A condição de ordem `h_j < h_i` vira consulta de prefixo numa BIT.
 
-N flores com alturas distintas h e belezas a. Escolha uma subsequência com alturas crescentes maximizando a soma de belezas.
+## Resolva em passos
 
-- [ ] Resolvi o Q sem olhar a solução
-- [ ] Refiz o Q do zero uma semana depois
-
-## Antes de abrir a solução
-
-É LIS com pesos. A condição de ordem `h_j < h_i` vira consulta de prefixo numa BIT.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i]` = melhor soma terminando na flor i.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[i] = a_i + max{dp[j] : j < i, h_j < h_i}` — máximo de prefixo indexado pela altura.
+```
 
+```solucao
+Base, ordem e resposta
 BIT de máximo sobre alturas; resposta = máximo global.
 ```
 
 ````solucao
-Solução completa em C++ (O(N log N))
+Código em C++ · O(N log N)
 ```cpp
 // Q - Flowers: dp[i] = a[i] + max dp[j] com h[j] < h[i] -> BIT de máximo indexada pela ALTURA
 #include <bits/stdc++.h>
@@ -58,9 +54,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 4
@@ -68,9 +67,9 @@ Exemplo 1:
 10 20 30 40
 ```
 
-saída `60`
+Saída: `60`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 1
@@ -78,9 +77,9 @@ Exemplo 2:
 10
 ```
 
-saída `10`
+Saída: `10`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 5
@@ -88,9 +87,9 @@ Exemplo 3:
 1000000000 1000000000 1000000000 1000000000 1000000000
 ```
 
-saída `5000000000`
+Saída: `5000000000`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 9
@@ -98,4 +97,5 @@ Exemplo 4:
 6 8 8 4 6 3 5 7 5
 ```
 
-saída `31`
+Saída: `31`
+````

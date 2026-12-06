@@ -1,40 +1,36 @@
 ---
 title: F — LCS
-summary: Lcs + reconstrução. Dadas s e t (até 3000), imprima uma maior subsequência comum.
+summary: LCS + reconstrução.
 status: done
 complexity: O(|s|·|t|)
 tags: dp, atcoder, LCS + reconstrução, fase 2
 ---
 
-**Fase 2 · LCS + reconstrução** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_f>
+Dadas s e t (até 3000), imprima uma maior subsequência comum. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_f).
 
-## Problema
+> O valor é fácil; o problema treina **reconstruir** a resposta andando a tabela de trás para frente.
 
-Dadas s e t (até 3000), imprima uma maior subsequência comum.
+## Resolva em passos
 
-- [ ] Resolvi o F sem olhar a solução
-- [ ] Refiz o F do zero uma semana depois
-
-## Antes de abrir a solução
-
-O valor é fácil; o problema treina **reconstruir** a resposta andando a tabela de trás para frente.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i][j]` = tamanho da LCS de s[0..i) e t[0..j).
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 Se `s[i−1] = t[j−1]`: `dp[i−1][j−1] + 1`; senão `max(dp[i−1][j], dp[i][j−1])`.
+```
 
+```solucao
+Base, ordem e resposta
 Linha e coluna 0 valem 0. Para imprimir, volte de (|s|, |t|): diagonal quando as letras batem, senão para o vizinho de mesmo valor.
 ```
 
 ````solucao
-Solução completa em C++ (O(|s|·|t|))
+Código em C++ · O(|s|·|t|)
 ```cpp
 // F - LCS com reconstrução: dp[i][j] = LCS de s[0..i) e t[0..j); volta do fim ao início
 #include <bits/stdc++.h>
@@ -59,46 +55,50 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "tabela", "problema": "lcs", "s": "axyb", "t": "abyxb"}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 axyb
 abyxb
 ```
 
-saída `axb`
+Saída: `axb`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 aa
 xayaz
 ```
 
-saída `aa`
+Saída: `aa`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 a
 z
 ```
 
-saída ``
+Saída: ``
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 abracadabra
 avadakedavra
 ```
 
-saída `aaadara`
+Saída: `aaadara`
+````

@@ -1,40 +1,36 @@
 ---
 title: V — Subtree
-summary: Rerooting. Para cada vértice v, quantas maneiras de pintar de preto um conjunto conexo contendo v (resto branco), mod M (M qualquer).
+summary: Rerooting.
 status: done
 complexity: O(N)
 tags: dp, atcoder, rerooting, fase 3
 ---
 
-**Fase 3 · rerooting** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_v>
+Para cada vértice v, quantas maneiras de pintar de preto um conjunto conexo contendo v (resto branco), mod M (M qualquer). [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_v).
 
-## Problema
+> Sem inverso modular, "tirar um filho do produto" exige produtos de prefixo e sufixo.
 
-Para cada vértice v, quantas maneiras de pintar de preto um conjunto conexo contendo v (resto branco), mod M (M qualquer).
+## Resolva em passos
 
-- [ ] Resolvi o V sem olhar a solução
-- [ ] Refiz o V do zero uma semana depois
-
-## Antes de abrir a solução
-
-Sem inverso modular, "tirar um filho do produto" exige produtos de prefixo e sufixo.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `down[v]` = maneiras na subárvore de v com v preto; `up[v]` = contribuição do lado do pai.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `down[v] = Π (down[c] + 1)`. Para o filho c: `up[c] = up[v] · Π_{irmãos} (down[s] + 1) + 1`, com prefixos/sufixos (M não é primo: nada de divisão).
+```
 
+```solucao
+Base, ordem e resposta
 Resposta de v: `down[v] · up[v]`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N))
+Código em C++ · O(N)
 ```cpp
 // V - Subtree: rerooting com prefixo/sufixo dos irmãos (M não é primo: sem divisão)
 // down[v] = Π (down[c] + 1); resposta(v) = down[v] · up[v], up = contribuição "de cima" (+1)
@@ -66,15 +62,18 @@ int main() {
 ```
 ````
 
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
+
 ## Veja funcionando
 
 ```viz
 {"tipo": "arvore", "problema": "distancias", "arestas": [[1, 2], [1, 3], [3, 4], [3, 5], [5, 6]]}
 ```
 
-## Exemplos oficiais (a solução acima passa em todos)
-
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3 100
@@ -82,7 +81,7 @@ Exemplo 1:
 2 3
 ```
 
-saída:
+Saída:
 
 ```text
 3
@@ -90,7 +89,7 @@ saída:
 3
 ```
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 4 100
@@ -99,7 +98,7 @@ Exemplo 2:
 1 4
 ```
 
-saída:
+Saída:
 
 ```text
 8
@@ -108,15 +107,15 @@ saída:
 5
 ```
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 1 100
 ```
 
-saída `1`
+Saída: `1`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 10 2
@@ -131,7 +130,7 @@ Exemplo 4:
 1 7
 ```
 
-saída:
+Saída:
 
 ```text
 0
@@ -145,3 +144,4 @@ saída:
 1
 1
 ```
+````

@@ -1,6 +1,6 @@
 ---
-title: Trilha de programação dinâmica — do zero a craque
+title: Trilha de programação dinâmica
 part: Trilha de programação dinâmica
 kind: estudo
-summary: Roadmap em 6 fases com exemplos resolvidos, visualizações interativas, quizzes, mais de 120 problemas com progresso salvo e um método de treino.
+summary: Do zero a DP de Div. 1 em seis fases, com visualizações, soluções em passos, problemas com progresso salvo e quizzes.
 ---

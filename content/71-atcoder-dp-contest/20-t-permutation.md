@@ -1,40 +1,36 @@
 ---
 title: T — Permutation
-summary: Posição relativa. String de N−1 sinais `<`/`>`.
+summary: Posição relativa.
 status: done
 complexity: O(N²)
 tags: dp, atcoder, posição relativa, fase 3
 ---
 
-**Fase 3 · posição relativa** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_t>
+String de N−1 sinais `<`/`>`. Quantas permutações de 1..N respeitam os sinais entre vizinhos? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_t).
 
-## Problema
+> Só importa a ordem relativa, não os valores: "re-rotule" ao inserir.
 
-String de N−1 sinais `<`/`>`. Quantas permutações de 1..N respeitam os sinais entre vizinhos?
+## Resolva em passos
 
-- [ ] Resolvi o T sem olhar a solução
-- [ ] Refiz o T do zero uma semana depois
-
-## Antes de abrir a solução
-
-Só importa a ordem relativa, não os valores: "re-rotule" ao inserir.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i][j]` = maneiras para os i primeiros, sendo o último o j-ésimo menor entre eles.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `<`: soma de dp[i−1][k] para k < j; `>`: para k ≥ j. Somas de prefixo.
+```
 
+```solucao
+Base, ordem e resposta
 `dp[1][1] = 1`.
 ```
 
 ````solucao
-Solução completa em C++ (O(N²))
+Código em C++ · O(N²)
 ```cpp
 // T - Permutation: posição relativa. dp[i][j] = nº de permutações dos i primeiros em que
 // o último é o j-ésimo menor (j em 1..i). '<' soma dp[i-1][1..j-1]; '>' soma dp[i-1][j..i-1].
@@ -60,31 +56,35 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 4
 <><
 ```
 
-saída `5`
+Saída: `5`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 5
 <<<<
 ```
 
-saída `1`
+Saída: `1`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 20
 >>>><>>><>><>>><<>>
 ```
 
-saída `217136290`
+Saída: `217136290`
+````

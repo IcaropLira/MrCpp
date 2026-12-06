@@ -1,40 +1,36 @@
 ---
 title: Y — Grid 2
-summary: Combinatória + inclusão-exclusão. Grade H×W gigante (10⁵) com N ≤ 3000 paredes.
+summary: Combinatória + inclusão-exclusão.
 status: done
 complexity: O(N²)
 tags: dp, atcoder, combinatória + inclusão-exclusão, fase 4
 ---
 
-**Fase 4 · combinatória + inclusão-exclusão** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_y>
+Grade H×W gigante (10⁵) com N ≤ 3000 paredes. Caminhos (direita/baixo) do canto ao canto, mod 10⁹+7. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_y).
 
-## Problema
+> DP sobre os obstáculos, não sobre a grade. Fatoriais e inversos pré-calculados.
 
-Grade H×W gigante (10⁵) com N ≤ 3000 paredes. Caminhos (direita/baixo) do canto ao canto, mod 10⁹+7.
+## Resolva em passos
 
-- [ ] Resolvi o Y sem olhar a solução
-- [ ] Refiz o Y do zero uma semana depois
-
-## Antes de abrir a solução
-
-DP sobre os obstáculos, não sobre a grade. Fatoriais e inversos pré-calculados.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[i]` = caminhos do início até a parede i sem passar por outra parede.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `dp[i] = C(início→i) − Σ_{j antes de i} dp[j] · C(j→i)`, com `C = binomial`.
+```
 
+```solucao
+Base, ordem e resposta
 Trate o destino como parede N+1.
 ```
 
 ````solucao
-Solução completa em C++ (O(N²))
+Código em C++ · O(N²)
 ```cpp
 // Y - Grid 2: grade enorme, poucas paredes. f[i] = caminhos até a parede i SEM passar por outra parede
 // f[i] = C(até i) − Σ_{j antes de i} f[j] · C(j -> i). Trata o destino como "parede" final.
@@ -67,9 +63,12 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3 4 2
@@ -77,9 +76,9 @@ Exemplo 1:
 1 4
 ```
 
-saída `3`
+Saída: `3`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 5 2 2
@@ -87,9 +86,9 @@ Exemplo 2:
 4 2
 ```
 
-saída `0`
+Saída: `0`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 5 5 4
@@ -99,13 +98,14 @@ Exemplo 3:
 5 3
 ```
 
-saída `24`
+Saída: `24`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 100000 100000 1
 50000 50000
 ```
 
-saída `123445622`
+Saída: `123445622`
+````

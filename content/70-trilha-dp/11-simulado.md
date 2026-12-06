@@ -1,15 +1,15 @@
 ---
-title: Simulado — reconheça a técnica
-summary: 16 enunciados curtos para treinar o reflexo de bater o olho e saber o estado e a técnica, com a explicação de cada resposta.
+title: Simulado
+summary: 16 enunciados curtos para treinar o reflexo de saber a técnica só de ler. Refaça ao fim de cada fase.
 status: done
 complexity: 15 minutos
 tags: dp, estudo, quiz, simulado, reconhecimento de padrões
 ---
 
-Craque é quem reconhece o padrão em segundos. Leia cada enunciado, decida a técnica antes de olhar as opções e só então responda. Refaça este simulado a cada fase concluída.
+Decida a técnica antes de olhar as opções.
 
 ```quiz
-{"titulo": "Bloco 1 — padrões clássicos", "perguntas": [
+{"titulo": "Padrões clássicos", "perguntas": [
  {"p": "n ≤ 10⁵ casas em linha com valores; escolha casas sem pegar duas vizinhas maximizando a soma.", "opcoes": ["dp[i] prefixo: max(dp[i−1], dp[i−2] + a_i)", "Bitmask", "Intervalos dp[l][r]", "Guloso pelo maior valor"], "certa": 0, "explicacao": "Prefixo linear clássico (House Robber)."},
  {"p": "Duas strings de tamanho 2000; menor número de operações (inserir, remover, trocar) para transformar uma na outra.", "opcoes": ["LIS", "Distância de edição dp[i][j]", "Hashing", "Bitmask"], "certa": 1, "explicacao": "Estado nos prefixos das duas strings."},
  {"p": "n ≤ 300 números em fila; remover um custa o produto com os vizinhos; maximize o total (Burst Balloons).", "opcoes": ["dp[i] prefixo", "dp[l][r] com o último a ser removido no intervalo", "Mochila", "CHT"], "certa": 1, "explicacao": "Pense no ÚLTIMO elemento removido de [l, r]: ele divide em dois subproblemas independentes."},
@@ -20,7 +20,7 @@ Craque é quem reconhece o padrão em segundos. Leia cada enunciado, decida a t�
 ```
 
 ```quiz
-{"titulo": "Bloco 2 — DP em estruturas", "perguntas": [
+{"titulo": "DP em estruturas", "perguntas": [
  {"p": "Árvore com n ≤ 2·10⁵; maior conjunto de vértices sem dois adjacentes.", "opcoes": ["dp[v][0/1] em pós-ordem", "Bitmask", "Guloso: pegar sempre o vértice de maior grau", "Matriz"], "certa": 0, "explicacao": "O pai só precisa saber se o filho foi escolhido. (O guloso pelas folhas também funciona, mas a DP generaliza para pesos.)"},
  {"p": "Árvore; para cada vértice, a maior distância até outro vértice.", "opcoes": ["BFS de cada vértice", "Rerooting com as duas maiores profundidades dos filhos", "Bitmask", "Dígitos"], "certa": 1, "explicacao": "down[v] e up[v]; guardar o 1º e o 2º maiores para excluir o filho atual."},
  {"p": "n ≤ 16 cidades; menor ciclo que visita todas.", "opcoes": ["dp[mask][último]", "Dijkstra", "Intervalos", "CHT"], "certa": 0, "explicacao": "Caixeiro viajante em O(2ⁿ n²)."},
@@ -30,7 +30,7 @@ Craque é quem reconhece o padrão em segundos. Leia cada enunciado, decida a t�
 ```
 
 ```quiz
-{"titulo": "Bloco 3 — otimizações", "perguntas": [
+{"titulo": "Otimizações", "perguntas": [
  {"p": "dp[i] = min_{j<i} dp[j] + (x_i − x_j)² + C, x crescente, n = 2·10⁵.", "opcoes": ["CHT com deque", "Knuth", "SOS", "Bitset"], "certa": 0, "explicacao": "Termo cruzado x_j·x_i, inclinações e consultas monotônicas."},
  {"p": "Dividir n = 4000 pessoas em k = 800 gôndolas consecutivas minimizando a soma das inimizades dentro de cada gôndola.", "opcoes": ["Divide & Conquer em cada camada", "CHT", "Bitmask", "Matriz"], "certa": 0, "explicacao": "Custo com desigualdade quadrangular ⇒ opt monótono (CF 321E)."},
  {"p": "dp[i] = max_{i−k ≤ j < i} dp[j] + a_i.", "opcoes": ["Fila monotônica", "Knuth", "Li Chao", "Matriz"], "certa": 0, "explicacao": "Máximo numa janela deslizante."},
@@ -38,8 +38,3 @@ Craque é quem reconhece o padrão em segundos. Leia cada enunciado, decida a t�
  {"p": "Escolher exatamente k intervalos disjuntos (k até n = 10⁵) maximizando a soma; a resposta é côncava em k.", "opcoes": ["Aliens trick", "D&C", "Knuth", "dp[i][k] direto"], "certa": 0, "explicacao": "Penalidade λ por intervalo + busca binária tira a dimensão k."}
 ]}
 ```
-
-## Depois do simulado
-
-- [ ] Acertei 14 ou mais (Fases 1–3 sólidas)
-- [ ] Acertei todas as do bloco 3 (pronto para a Fase 5)

@@ -1,40 +1,36 @@
 ---
 title: S — Digit Sum
-summary: Dp de dígitos. Quantos inteiros em [1, K] (K com até 10⁴ dígitos) têm soma dos dígitos múltipla de D?.
+summary: DP de dígitos.
 status: done
 complexity: O(|K|·D·10)
 tags: dp, atcoder, DP de dígitos, fase 3
 ---
 
-**Fase 3 · DP de dígitos** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_s>
+Quantos inteiros em [1, K] (K com até 10⁴ dígitos) têm soma dos dígitos múltipla de D? [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_s).
 
-## Problema
+> Flag "ainda colado no limite" é o coração de toda DP de dígitos.
 
-Quantos inteiros em [1, K] (K com até 10⁴ dígitos) têm soma dos dígitos múltipla de D?
+## Resolva em passos
 
-- [ ] Resolvi o S sem olhar a solução
-- [ ] Refiz o S do zero uma semana depois
-
-## Antes de abrir a solução
-
-Flag "ainda colado no limite" é o coração de toda DP de dígitos.
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `dp[pos][resto][tight]` = maneiras de completar a partir de pos.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 Escolha o dígito d (até K[pos] se tight); novo resto `(resto + d) % D`, tight continua só se d = K[pos].
+```
 
+```solucao
+Base, ordem e resposta
 No fim, conta 1 se resto = 0. Subtraia 1 (o número 0).
 ```
 
 ````solucao
-Solução completa em C++ (O(|K|·D·10))
+Código em C++ · O(|K|·D·10)
 ```cpp
 // S - Digit Sum: quantos x em [1, K] têm soma dos dígitos múltipla de D. K tem até 10^4 dígitos.
 // dp[resto][tight]: percorre os dígitos de K da esquerda para a direita.
@@ -63,31 +59,35 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (3) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 30
 4
 ```
 
-saída `6`
+Saída: `6`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 1000000009
 1
 ```
 
-saída `2`
+Saída: `2`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 98765432109876543210
 58
 ```
 
-saída `635270834`
+Saída: `635270834`
+````

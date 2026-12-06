@@ -1,40 +1,36 @@
 ---
 title: J — Sushi
-summary: Esperança "quanto falta". N pratos com 1 a 3 sushis.
+summary: Esperança "quanto falta".
 status: done
 complexity: O(N³)
 tags: dp, atcoder, esperança "quanto falta", fase 3
 ---
 
-**Fase 3 · esperança "quanto falta"** · juiz: <https://atcoder.jp/contests/dp/tasks/dp_j>
+N pratos com 1 a 3 sushis. A cada passo sorteia-se um prato uniforme e come-se um sushi dele (se houver). Valor esperado de passos até acabar. [Enunciado no AtCoder](https://atcoder.jp/contests/dp/tasks/dp_j).
 
-## Problema
+> Defina a esperança como "quanto falta a partir daqui". O sorteio de prato vazio vira o fator N/(a+b+c).
 
-N pratos com 1 a 3 sushis. A cada passo sorteia-se um prato uniforme e come-se um sushi dele (se houver). Valor esperado de passos até acabar.
+## Resolva em passos
 
-- [ ] Resolvi o J sem olhar a solução
-- [ ] Refiz o J do zero uma semana depois
-
-## Antes de abrir a solução
-
-Defina a esperança como "quanto falta a partir daqui". O sorteio de prato vazio vira o fator N/(a+b+c).
-
-Escreva no papel: estado em uma frase, transição, base, ordem e complexidade. Depois compare com as aberturas abaixo, uma de cada vez.
+Tente sozinho primeiro. Se travar, abra um passo de cada vez.
 
 ```solucao
-Dica 1 — o estado
+Estado
 `E[a][b][c]` = passos esperados restantes com a pratos de 1, b de 2, c de 3 sushis.
 ```
 
 ```solucao
-Dica 2 — a transição
+Transição
 `E = (N + a·E[a−1][b][c] + b·E[a+1][b−1][c] + c·E[a][b+1][c−1]) / (a + b + c)` — isolando o termo do prato vazio.
+```
 
+```solucao
+Base, ordem e resposta
 `E[0][0][0] = 0`. Ordem: c, depois b, depois a crescentes.
 ```
 
 ````solucao
-Solução completa em C++ (O(N³))
+Código em C++ · O(N³)
 ```cpp
 // J - Sushi: esperança. O estado é (quantos pratos têm 1, 2, 3 peças) — a ordem dos pratos não importa.
 // E[a][b][c] = (n + a·E[a-1][b][c] + b·E[a+1][b-1][c] + c·E[a][b+1][c-1]) / (a + b + c)
@@ -63,46 +59,48 @@ int main() {
 ```
 ````
 
-## Exemplos oficiais (a solução acima passa em todos)
+- [ ] Resolvi sem abrir o código
+- [ ] Refiz do zero uma semana depois
 
-Exemplo 1:
+````solucao
+Exemplos oficiais (4) — a solução passa em todos
+**Exemplo 1**
 
 ```text
 3
 1 1 1
 ```
 
-saída `5.5`
+Saída: `5.5`
 
-Exemplo 2:
+**Exemplo 2**
 
 ```text
 1
 3
 ```
 
-saída `3`
+Saída: `3`
 
-Exemplo 3:
+**Exemplo 3**
 
 ```text
 2
 1 2
 ```
 
-saída `4.5`
+Saída: `4.5`
 
-Exemplo 4:
+**Exemplo 4**
 
 ```text
 10
 1 3 2 3 3 2 3 2 1 3
 ```
 
-saída `54.48064457488221`
-
-## Confira
+Saída: `54.48064457488221`
+````
 
 ```quiz
-{"perguntas": [{"p": "No Sushi, por que aparece N/(a+b+c)?", "opcoes": ["É a probabilidade de acabar", "É o número esperado de sorteios até cair num prato não vazio", "É um erro de arredondamento", "É o total de sushis"], "certa": 1, "explicacao": "Cada sorteio acerta um prato não vazio com probabilidade (a+b+c)/N: geométrica."}]}
+{"titulo": "Confira", "perguntas": [{"p": "No Sushi, por que aparece N/(a+b+c)?", "opcoes": ["É a probabilidade de acabar", "É o número esperado de sorteios até cair num prato não vazio", "É um erro de arredondamento", "É o total de sushis"], "certa": 1, "explicacao": "Cada sorteio acerta um prato não vazio com probabilidade (a+b+c)/N: geométrica."}]}
 ```

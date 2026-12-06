@@ -73,28 +73,110 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 .export-material{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.export-material button{border:1px solid var(--line);background:#0d0817;color:var(--mut);border-radius:999px;padding:7px 13px;font:12px 'Fira Code',monospace;cursor:pointer}.export-material button.on{border-color:var(--pk);color:var(--pk2);background:#ee0f7f14}
 @media(max-width:620px){.kind-tabs button{padding:8px 11px;font-size:11px}}
 
-/* ===== Estudos: checklist, quiz, soluções escondidas ===== */
-.progress-box{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 20px;font-size:14px;color:var(--mut)}.progress-box b{font:600 13px 'Fira Code',monospace;color:var(--pk2)}
-.prose li.task{list-style:none;margin-left:-22px}.prose li.task>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.prose li.task input{appearance:none;flex:none;width:18px;height:18px;margin-top:4px;border:1.5px solid var(--mut);border-radius:5px;display:grid;place-content:center;cursor:pointer}
-.prose li.task input:checked{background:var(--pk);border-color:var(--pk)}.prose li.task input:checked::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+/* ===== Estudos ===== */
+:root{--ok:#4fd1a0;--bad:#ff6b7a;--sheet:#120b21}
+/* barra de progresso do módulo: fina, presa ao título */
+.progress-box{position:relative;overflow:hidden;margin:-6px 0 26px;padding:9px 14px;border-radius:10px;background:var(--sheet);border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.progress-box i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ee0f7f26,#ee0f7f12);border-right:2px solid var(--pk);transition:width .4s ease}
+.progress-box span{position:relative}.progress-box.complete{color:var(--ok)}.progress-box.complete i{background:#4fd1a018;border-color:var(--ok)}
+
+/* callout (blockquote) */
+.prose .callout{margin:22px 0;padding:14px 18px 14px 20px;border-left:3px solid var(--pk2);background:linear-gradient(90deg,#ff8db80f,transparent 70%);border-radius:0 10px 10px 0}
+.prose .callout p{color:var(--tx);margin:0;font-size:17px;line-height:1.55}
+
+/* listas de tarefas / problemas */
+.tasklist{margin:14px 0 22px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);overflow:hidden}
+.tasklist-head{position:relative;display:flex;justify-content:flex-end;padding:7px 14px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+.tasklist-head i{position:absolute;left:0;bottom:-1px;height:2px;background:var(--pk);transition:width .4s ease}
+.tasklist.complete .tasklist-head{color:var(--ok)}.tasklist.complete .tasklist-head i{background:var(--ok)}
+.prose .tasklist ul{list-style:none;padding:4px 0;margin:0}
+.prose li.task{margin:0;color:var(--tx)}
+.prose li.task>label{display:flex;gap:12px;align-items:baseline;padding:7px 14px;cursor:pointer;transition:background .15s}
+.prose li.task>label:hover{background:#ffffff06}
+.prose li.task+li.task>label{border-top:1px solid #2a1f4580}
+.prose li.task input{appearance:none;flex:none;position:relative;top:3px;width:17px;height:17px;margin:0;border:1.5px solid #6d5f8f;border-radius:50%;cursor:pointer;transition:background .15s,border-color .15s}
+.prose li.task input:checked{background:var(--pk);border-color:var(--pk)}
+.prose li.task input:checked::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .prose li.task input:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
-.prose li.task.done>label>span{text-decoration:line-through;text-decoration-color:#9d90b880;opacity:.7}
-.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:18px 0}
-.quiz-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}.quiz-head strong{font:600 15px Inter,sans-serif;color:var(--tx)}.quiz-head small{font:12px 'Fira Code',monospace;color:var(--pk2)}
-.quiz-q{padding:12px 0;border-top:1px solid var(--line)}.quiz-q:first-of-type{border-top:0}.quiz-q>p{color:var(--tx)!important;margin-bottom:8px}
-.quiz-opts{display:grid;gap:6px}.quiz-opts button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#100a1e;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:15px/1.45 Inter,sans-serif;cursor:pointer}
-.quiz-opts button:hover:not(:disabled){border-color:var(--pk2)}.quiz-opts button:focus-visible{outline:2px solid var(--pk2);outline-offset:1px}.quiz-opts button:disabled{cursor:default}
-.quiz-opts .letter{font:600 12px 'Fira Code',monospace;color:var(--mut);padding-top:2px}
-.quiz-opts button.ok{border-color:#2fbf71;background:#123222}.quiz-opts button.bad{border-color:#e5484d;background:#3a1418}.quiz-opts button.off{opacity:.55}
-.quiz-exp{margin:8px 0 0;padding:8px 12px;border-radius:8px;font-size:14px}.quiz-exp.ok{background:#12322280;color:#a5e8c3}.quiz-exp.bad{background:#3a141880;color:#ffb3b6}
-.quiz-reset{margin-top:8px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 12px;font:12px 'Fira Code',monospace;cursor:pointer}.quiz-reset:hover{color:var(--tx);border-color:var(--pk2)}
-details.solucao{border:1px dashed var(--line);border-radius:12px;margin:16px 0;background:#120c20}
-details.solucao>summary{cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;list-style:none;color:var(--tx);font-weight:500}
-details.solucao>summary::-webkit-details-marker{display:none}details.solucao>summary::before{content:'▸';color:var(--pk2);margin-right:6px}details.solucao[open]>summary::before{content:'▾'}
-details.solucao>summary span{flex:1}details.solucao>summary small{font:12px 'Fira Code',monospace;color:var(--mut)}
-details.solucao>summary:focus-visible{outline:2px solid var(--pk2);border-radius:12px}
-.solucao-body{padding:0 16px 8px;border-top:1px solid var(--line)}
+.prose li.task .task-text{flex:1;color:var(--tx);font-size:15px}
+.prose li.task.done .task-text{color:var(--mut);text-decoration:line-through;text-decoration-color:#9d90b860}
+.prose li.task .task-text a{color:var(--tx);text-decoration:none;border-bottom:1px solid #ff8db866}
+.prose li.task .task-text a:hover{color:var(--pk2)}
+.judge{flex:none;width:78px;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.problem .judge{color:#b7a6dc}
+
+/* escada de dicas: blocos de solução em sequência viram passos */
+.prose>*:not(.solucao){counter-reset:hint}
+details.solucao{counter-increment:hint;position:relative;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--sheet);transition:border-color .2s}
+details.solucao[open]{border-color:#4a3a73}
+details.solucao>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;color:var(--tx);font-weight:500}
+details.solucao>summary::-webkit-details-marker{display:none}
+details.solucao>summary::before{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--pk2);border-bottom:2px solid var(--pk2);transform:rotate(-45deg);transition:transform .2s}
+details.solucao[open]>summary::before{transform:rotate(45deg)}
+details.solucao>summary:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
+.sol-title{flex:1}.sol-hint{font-size:12px;color:var(--mut);font-weight:400}
+details.solucao[open] .sol-hint{visibility:hidden}
+.solucao-body{padding:2px 18px 6px 37px}
+.solucao-body .prose>:first-child{margin-top:0}
+/* várias em seguida: uma pilha única, com o número do passo no lugar da seta */
+details.solucao:has(+details.solucao){margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.solucao+details.solucao{margin-top:0;border-top-color:#2a1f4599;border-top-left-radius:0;border-top-right-radius:0}
+details.solucao:has(+details.solucao)>summary::before,details.solucao+details.solucao>summary::before{content:counter(hint);width:22px;height:22px;border:1px solid #4a3a73;border-radius:50%;transform:none;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--pk2)}
+details.solucao:has(+details.solucao)[open]>summary::before,details.solucao+details.solucao[open]>summary::before{transform:none;background:var(--pk);border-color:var(--pk);color:#fff}
+details.solucao:has(+details.solucao) .solucao-body,details.solucao+details.solucao .solucao-body{padding-left:50px}
+@media (max-width:600px){
+  .prose li.task>label{display:grid;grid-template-columns:17px 1fr;column-gap:12px;row-gap:1px}
+  .prose li.task input{grid-row:1/3}
+  .judge{width:auto;font-size:10.5px}
+  .prose li.task:not(.problem) .task-text{grid-row:1/3}
+  .solucao-body{padding-left:18px}
+}
+
+/* quiz: uma pergunta por vez */
+.quiz{margin:26px 0;padding:20px 22px 22px;border-radius:16px;background:radial-gradient(120% 140% at 100% 0,#2a1446 0,var(--sheet) 55%);border:1px solid #3a2b5e}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}
+.quiz-head strong{font:500 21px/1.2 'Playfair Display',Georgia,serif;color:var(--tx)}
+.quiz-dots{display:flex;gap:6px;list-style:none;padding:0!important;margin:0}
+.prose .quiz-dots li{margin:0}
+.quiz-dots button{width:11px;height:11px;padding:0;border-radius:50%;border:1.5px solid #6d5f8f;background:transparent;cursor:pointer}
+.quiz-dots button.on{border-color:var(--tx);transform:scale(1.25)}
+.quiz-dots button.ok{background:var(--ok);border-color:var(--ok)}.quiz-dots button.bad{background:var(--bad);border-color:var(--bad)}
+.quiz-dots button:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
+.quiz-count{font-size:12px;color:var(--mut)}
+.prose .quiz-p{color:var(--tx);font-size:18px;line-height:1.5;margin:4px 0 14px}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opts button{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:#0f0a1cbf;color:var(--tx);font:15px/1.45 Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.quiz-opts button:hover:not(:disabled){border-color:var(--pk2);background:#1b1130}
+.quiz-opts button:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
+.quiz-opts button:disabled{cursor:default}
+.quiz-opts .letter{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mut);border:1px solid var(--line)}
+.quiz-opts button.ok{border-color:var(--ok);background:#0f2a22}.quiz-opts button.ok .letter{background:var(--ok);border-color:var(--ok);color:#06140f}
+.quiz-opts button.bad{border-color:var(--bad);background:#2c1018}.quiz-opts button.bad .letter{background:var(--bad);border-color:var(--bad);color:#1d0509}
+.quiz-opts button.off{opacity:.45}
+.quiz-exp{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:15px;line-height:1.5;color:var(--tx);background:#ffffff08;border-left:3px solid var(--ok)}
+.quiz-exp.bad{border-left-color:var(--bad)}
+.quiz-btn{margin-top:14px;padding:8px 16px;border-radius:999px;border:0;background:var(--pk);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.quiz-btn:hover{background:#ff2a8f}.quiz-btn:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
+.quiz-end{text-align:center;padding:10px 0 4px}
+.prose .quiz-end p{color:var(--mut);max-width:440px;margin:0 auto 6px}
+.prose .quiz-score{font:400 22px 'Playfair Display',Georgia,serif;color:var(--tx)!important}
+.quiz-score b{font-size:56px;font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:6px}
+@media (prefers-reduced-motion:no-preference){.quiz-q{animation:qin .25s ease}@keyframes qin{from{opacity:0;transform:translateX(8px)}}}
+
+/* percurso da seção de estudo */
+.trail{list-style:none;padding:0;margin:34px 0 0;position:relative}
+.trail::before{content:'';position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--pk),#6b3fa0 60%,var(--line))}
+.trail li{position:relative;display:flex;gap:20px;align-items:flex-start;padding:0 0 22px}
+.trail .ring{flex:none;position:relative;background:var(--bg);border-radius:50%}
+.ring-bg{fill:var(--bg);stroke:var(--line);stroke-width:3}.ring-fg{fill:none;stroke:var(--pk);stroke-width:3;stroke-linecap:round;transition:stroke-dasharray .4s}
+.trail li.done .ring-fg{stroke:var(--ok)}
+.trail a{flex:1;display:grid;gap:3px;padding:2px 0 0}
+.trail a b{font:500 21px/1.25 'Playfair Display',Georgia,serif;color:var(--tx);transition:color .15s}
+.trail a:hover b{color:var(--pk2)}
+.trail a:focus-visible{outline:2px solid var(--pk2);outline-offset:4px;border-radius:6px}
+.trail-sum{color:var(--mut);font-size:15px;max-width:680px}
+.trail-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#7d7096}
+.trail-meta em{font-style:normal;color:var(--pk2)}.trail li.done .trail-meta em{color:var(--ok)}
 
 /* ===== Visualizações ===== */
 .viz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0;color:var(--tx)}
