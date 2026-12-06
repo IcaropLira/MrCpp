@@ -1,6 +1,7 @@
 export type Status = 'done' | 'todo';
-/** codigo = biblioteca de implementações; teoria = material de consulta (fórmulas, conceitos, macetes). */
-export type Kind = 'codigo' | 'teoria';
+/** codigo = biblioteca de implementações; teoria = material de consulta; estudo = trilhas, exercícios, quizzes e visualizações. */
+export type Kind = 'codigo' | 'teoria' | 'estudo';
+export const asKind = (k: unknown): Kind => (k === 'teoria' || k === 'estudo' ? k : 'codigo');
 
 export interface Topic {
   section: string;

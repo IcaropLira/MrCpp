@@ -1,4 +1,4 @@
-import type { Kind, Section, Status, Topic } from '../types';
+import { asKind, type Kind, type Section, type Status, type Topic } from '../types';
 
 const files = import.meta.glob('/content/**/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
@@ -35,7 +35,7 @@ function build(): Section[] {
     if (name === '_section') {
       Object.assign(section, {
         title: data.title ?? section.title, part: data.part ?? '', summary: data.summary ?? '',
-        kind: (data.kind === 'teoria' ? 'teoria' : 'codigo') as Kind,
+        kind: asKind(data.kind),
       });
       continue;
     }

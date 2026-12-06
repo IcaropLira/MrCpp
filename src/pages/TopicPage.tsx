@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import Markdown from '../components/Markdown';
 import { getSection, getTopic } from '../lib/content';
+import { checkKey, readCheck, taskItems, useProgressTick } from '../lib/progress';
 import { usePageTitle } from '../lib/usePageTitle';
 
 export default function TopicPage() {
@@ -8,6 +9,7 @@ export default function TopicPage() {
   const section = getSection(sSlug);
   const topic = getTopic(sSlug, tSlug);
   usePageTitle(topic?.title ?? 'Tópico não encontrado');
+  useProgressTick();
   if (!section || !topic) return <div className="w page"><h1>Tópico não encontrado</h1><Link to="/">Voltar</Link></div>;
   const i = section.topics.indexOf(topic);
   const prev = section.topics[i - 1];
@@ -29,7 +31,14 @@ export default function TopicPage() {
           {topic.tags.map((t) => <span key={t}>{t}</span>)}
         </div>
         {topic.status === 'todo' && <div className="notice">Este tópico ainda está em desenvolvimento. Edite <code>content/{`${String(section.order).padStart(2, '0')}-${section.slug}`}/</code> para adicioná-lo.</div>}
-        <Markdown>{topic.body}</Markdown>
+        {(() => {
+          const items = taskItems(topic.body);
+          if (!items.length) return null;
+          const scope = `${section.slug}/${topic.slug}`;
+          const ok = items.filter((t) => readCheck(checkKey(scope, t))).length;
+          return <div className="progress-box"><span>Progresso deste módulo</span><div className="bar2"><span style={{ width: `${(ok / items.length) * 100}%` }} /></div><b>{ok}/{items.length}</b></div>;
+        })()}
+        <Markdown scope={`${section.slug}/${topic.slug}`}>{topic.body}</Markdown>
         <nav className="pn">
           {prev ? <Link to={`/${section.slug}/${prev.slug}`}>← {prev.title}</Link> : <span />}
           {next ? <Link to={`/${section.slug}/${next.slug}`}>{next.title} →</Link> : <span />}

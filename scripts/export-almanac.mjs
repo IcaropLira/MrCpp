@@ -40,6 +40,7 @@ async function walk(dir) {
 
 try {
   const { buildAlmanacLatex, buildAlmanacHtml } = await server.ssrLoadModule('/src/lib/almanacExport.ts');
+  const { printableMarkdown } = await server.ssrLoadModule('/src/lib/studyBlocks.ts');
   const files = await walk(root);
   const sections = new Map();
   const audit = [];
@@ -59,7 +60,7 @@ try {
       Object.assign(section, {
         title: parsed.data.title ?? section.title,
         part: parsed.data.part ?? '',
-        kind: parsed.data.kind === 'teoria' ? 'teoria' : 'codigo',
+        kind: ['teoria', 'estudo'].includes(parsed.data.kind) ? parsed.data.kind : 'codigo',
         summary: parsed.data.summary ?? ''
       });
       continue;
@@ -76,7 +77,7 @@ try {
       status: parsed.data.status === 'done' && !placeholder ? 'done' : 'todo',
       complexity,
       tags: (parsed.data.tags ?? '').split(',').map(x => x.trim()).filter(Boolean),
-      body: parsed.body
+      body: printableMarkdown(parsed.body)
     };
     section.topics.push(topic);
     if (!topic.title || !topic.summary || (!topic.complexity && topic.slug !== 'template') || topic.complexity === 'tags:' ||
