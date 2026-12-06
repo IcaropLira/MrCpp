@@ -3,9 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import remarkGfm from 'remark-gfm';
-import type { Section, Topic } from '../types';
+import type { Kind, Section, Topic } from '../types';
 import { downloadDirectPdf } from '../lib/directPdf';
 import { buildAlmanacLatex } from '../lib/almanacExport';
+import { printableMarkdown } from '../lib/studyBlocks';
 
 type Props = { sections: Section[]; onClose: () => void };
 
@@ -45,9 +46,9 @@ export default function ExportLibraryDialog({ sections, onClose }: Props) {
   const [author, setAuthor] = useState('Ícaro Pinto Lira');
   const [includeTodo, setIncludeTodo] = useState(false);
   const [format, setFormat] = useState<'library' | 'almanac'>('almanac');
-  const chosen = useMemo(() => sections.filter((s) => selected.includes(s.slug)).map((s) => ({ ...s, topics: s.topics.filter((t) => includeTodo || t.status === 'done') })).filter((s) => s.topics.length), [sections, selected, includeTodo]);
+  const chosen = useMemo(() => sections.filter((s) => selected.includes(s.slug)).map((s) => ({ ...s, topics: s.topics.filter((t) => includeTodo || t.status === 'done').map((t) => ({ ...t, body: printableMarkdown(t.body) })) })).filter((s) => s.topics.length), [sections, selected, includeTodo]);
 
-  const only = (k: 'codigo' | 'teoria') => {
+  const only = (k: Kind) => {
     const want = sections.filter((s) => s.kind === k).map((s) => s.slug);
     return want.length === selected.length && want.every((x) => selected.includes(x));
   };
@@ -105,9 +106,10 @@ export default function ExportLibraryDialog({ sections, onClose }: Props) {
         <button className={selected.length === sections.length ? 'on' : ''} onClick={() => setSelected(sections.map((s) => s.slug))}>Tudo</button>
         <button className={only('codigo') ? 'on' : ''} onClick={() => setSelected(sections.filter((s) => s.kind === 'codigo').map((s) => s.slug))}>Só material de código</button>
         <button className={only('teoria') ? 'on' : ''} onClick={() => setSelected(sections.filter((s) => s.kind === 'teoria').map((s) => s.slug))}>Só material teórico</button>
+        <button className={only('estudo') ? 'on' : ''} onClick={() => setSelected(sections.filter((s) => s.kind === 'estudo').map((s) => s.slug))}>Só estudos</button>
       </div>
       <div className="export-select-head"><b>Conteúdo</b><span>{chosen.reduce((n,s)=>n+s.topics.length,0)} tópicos selecionados</span><button onClick={() => setSelected(selected.length === sections.length ? [] : sections.map((s)=>s.slug))}>{selected.length === sections.length ? 'Limpar' : 'Selecionar tudo'}</button></div>
-      <div className="export-sections">{sections.map((s) => <label key={s.slug}><input type="checkbox" checked={selected.includes(s.slug)} onChange={() => toggle(s.slug)} /><span>{String(s.order).padStart(2,'0')} · {s.kind === 'teoria' ? '📘 ' : ''}{s.title}</span><small>{s.topics.length}</small></label>)}</div>
+      <div className="export-sections">{sections.map((s) => <label key={s.slug}><input type="checkbox" checked={selected.includes(s.slug)} onChange={() => toggle(s.slug)} /><span>{String(s.order).padStart(2,'0')} · {s.kind === 'teoria' ? '📘 ' : s.kind === 'estudo' ? '🎯 ' : ''}{s.title}</span><small>{s.topics.length}</small></label>)}</div>
       <div className="export-actions"><button className="secondary" onClick={downloadTex} disabled={!chosen.length}>Baixar LaTeX compilável (.tex)</button><button className="primary" onClick={exportPdf} disabled={!chosen.length}>Gerar e baixar PDF ↓</button></div>
     </section>
   </div>;

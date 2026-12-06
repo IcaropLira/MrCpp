@@ -16,7 +16,7 @@ nav{display:flex;gap:22px;color:var(--mut);font-size:14px}nav a:hover{color:var(
 .hero h1{font-size:clamp(48px,9vw,92px);margin:8px 0 10px}
 .sub{font:500 13px 'Fira Code',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--pk2);margin-bottom:14px}
 .hero .lead{margin:0 auto 28px}
-.search{max-width:560px;margin:0 auto;text-align:left;position:relative}
+.search{max-width:560px;margin:0 auto;text-align:left;position:relative;z-index:20}/* acima das abas e do hint, que também são .up (cada .up animado cria camada própria) */
 .search input{width:100%;padding:14px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;outline:0;transition:.2s}
 .search input:focus{border-color:var(--pk);box-shadow:0 0 0 4px #ee0f7f22}
 .results{position:absolute;left:0;right:0;top:56px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;z-index:3;box-shadow:0 20px 50px #0009;max-height:min(60vh,460px);overflow:auto}
@@ -72,3 +72,68 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-siz
 .kind-hint{color:var(--mut);font-size:13px;margin:10px auto 0;max-width:560px}
 .export-material{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.export-material button{border:1px solid var(--line);background:#0d0817;color:var(--mut);border-radius:999px;padding:7px 13px;font:12px 'Fira Code',monospace;cursor:pointer}.export-material button.on{border-color:var(--pk);color:var(--pk2);background:#ee0f7f14}
 @media(max-width:620px){.kind-tabs button{padding:8px 11px;font-size:11px}}
+
+/* ===== Estudos: checklist, quiz, soluções escondidas ===== */
+.progress-box{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 20px;font-size:14px;color:var(--mut)}.progress-box b{font:600 13px 'Fira Code',monospace;color:var(--pk2)}
+.prose li.task{list-style:none;margin-left:-22px}.prose li.task>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.prose li.task input{appearance:none;flex:none;width:18px;height:18px;margin-top:4px;border:1.5px solid var(--mut);border-radius:5px;display:grid;place-content:center;cursor:pointer}
+.prose li.task input:checked{background:var(--pk);border-color:var(--pk)}.prose li.task input:checked::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.prose li.task input:focus-visible{outline:2px solid var(--pk2);outline-offset:2px}
+.prose li.task.done>label>span{text-decoration:line-through;text-decoration-color:#9d90b880;opacity:.7}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:18px 0}
+.quiz-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}.quiz-head strong{font:600 15px Inter,sans-serif;color:var(--tx)}.quiz-head small{font:12px 'Fira Code',monospace;color:var(--pk2)}
+.quiz-q{padding:12px 0;border-top:1px solid var(--line)}.quiz-q:first-of-type{border-top:0}.quiz-q>p{color:var(--tx)!important;margin-bottom:8px}
+.quiz-opts{display:grid;gap:6px}.quiz-opts button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#100a1e;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:15px/1.45 Inter,sans-serif;cursor:pointer}
+.quiz-opts button:hover:not(:disabled){border-color:var(--pk2)}.quiz-opts button:focus-visible{outline:2px solid var(--pk2);outline-offset:1px}.quiz-opts button:disabled{cursor:default}
+.quiz-opts .letter{font:600 12px 'Fira Code',monospace;color:var(--mut);padding-top:2px}
+.quiz-opts button.ok{border-color:#2fbf71;background:#123222}.quiz-opts button.bad{border-color:#e5484d;background:#3a1418}.quiz-opts button.off{opacity:.55}
+.quiz-exp{margin:8px 0 0;padding:8px 12px;border-radius:8px;font-size:14px}.quiz-exp.ok{background:#12322280;color:#a5e8c3}.quiz-exp.bad{background:#3a141880;color:#ffb3b6}
+.quiz-reset{margin-top:8px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 12px;font:12px 'Fira Code',monospace;cursor:pointer}.quiz-reset:hover{color:var(--tx);border-color:var(--pk2)}
+details.solucao{border:1px dashed var(--line);border-radius:12px;margin:16px 0;background:#120c20}
+details.solucao>summary{cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;list-style:none;color:var(--tx);font-weight:500}
+details.solucao>summary::-webkit-details-marker{display:none}details.solucao>summary::before{content:'▸';color:var(--pk2);margin-right:6px}details.solucao[open]>summary::before{content:'▾'}
+details.solucao>summary span{flex:1}details.solucao>summary small{font:12px 'Fira Code',monospace;color:var(--mut)}
+details.solucao>summary:focus-visible{outline:2px solid var(--pk2);border-radius:12px}
+.solucao-body{padding:0 16px 8px;border-top:1px solid var(--line)}
+
+/* ===== Visualizações ===== */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0;color:var(--tx)}
+.viz figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}.viz figcaption strong{font:600 15px Inter,sans-serif}.viz figcaption code{font:13px 'Fira Code',monospace;color:var(--pk2);background:none!important;padding:0!important}
+.viz-params{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+.viz-params label{display:grid;gap:3px;font:12px 'Fira Code',monospace;color:var(--mut)}.viz-params label.grow{flex:1;min-width:220px}
+.viz-params label.toggle{display:flex;gap:6px;align-items:center;color:var(--tx)}
+.viz-params input:not([type]),.viz-params input[type=number],.viz-params input[type=text]{background:#100a1e;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px 'Fira Code',monospace;min-width:90px}
+.viz-params input:not([type]){min-width:220px}.viz-params input:focus{outline:none;border-color:var(--pk2)}
+.viz-params button,.viz-controls button,.viz-controls select{background:#100a1e;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:13px Inter,sans-serif;cursor:pointer}
+.viz-params button:hover,.viz-controls button:hover{border-color:var(--pk2)}.viz-controls button:focus-visible,.viz-params button:focus-visible{outline:2px solid var(--pk2)}
+.viz-stat{font:12px 'Fira Code',monospace;color:var(--pk2);align-self:center}
+.viz-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.viz-controls .play{background:var(--pk);border-color:var(--pk);color:#fff;min-width:84px;font-weight:600}
+.viz-controls input[type=range]{flex:1;min-width:120px;accent-color:var(--pk)}.viz-count{font:12px 'Fira Code',monospace;color:var(--mut);min-width:52px;text-align:right}
+.viz-note{min-height:3em;margin:10px 0 0!important;padding:8px 12px;background:#100a1e;border-left:3px solid var(--pk);border-radius:6px;font-size:14px;color:var(--tx)!important}
+.viz-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--mut)}.viz-legend span{display:flex;gap:5px;align-items:center}.viz-legend span::before{content:'';width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
+.viz-legend .cur::before{background:var(--pk)}.viz-legend .dep::before{background:#3b2a6b}.viz-legend .best::before{background:#7a4d00}.viz-legend .path::before{background:#1f5c3d}
+.viz-error,.viz-empty{color:var(--mut);font-size:14px}
+.dp-scroll{overflow:auto;max-width:100%;border-radius:8px}
+.dp-table{border-collapse:collapse;font:13px 'Fira Code',monospace;margin:0 auto}
+.dp-table th,.dp-table td{border:1px solid var(--line);min-width:34px;height:30px;padding:2px 6px;text-align:center;transition:background .2s}
+.dp-table th{color:var(--mut);font-weight:400;background:#100a1e}.dp-table th.corner{font-size:11px;white-space:nowrap}
+.dp-table td{color:#5c5175}.dp-table td.filled{color:var(--tx)}.dp-table td.blocked{background:repeating-linear-gradient(45deg,#1c1430,#1c1430 4px,#100a1e 4px,#100a1e 8px)}
+.dp-table td.dep{background:#3b2a6b;color:#fff}.dp-table td.best{background:#7a4d00;color:#fff}.dp-table td.path{background:#1f5c3d;color:#fff}
+.dp-table td.cur{background:var(--pk);color:#fff;font-weight:700}.dp-table td.ans{outline:2px solid var(--pk2);outline-offset:-2px}
+.tree-svg,.cht-svg{display:block;margin:0 auto;max-width:none}
+.tree-svg .edge{stroke:#3a2d5c;stroke-width:1.5}
+.tree-svg .node circle{fill:#100a1e;stroke:#3a2d5c;stroke-width:1.5}.tree-svg .node text{fill:var(--tx);font:13px 'Fira Code',monospace;text-anchor:middle}
+.tree-svg .node text.val{fill:var(--pk2);font-size:11px}
+.tree-svg .node.ret circle{stroke:var(--pk2)}.tree-svg .node.rep circle{fill:#3a1418;stroke:#e5484d}.tree-svg .node.memo circle{fill:#2a2438;stroke:#7d7394;stroke-dasharray:3 2}
+.tree-svg .node.dep circle{fill:#3b2a6b}.tree-svg .node.cur circle{fill:var(--pk);stroke:#fff}.tree-svg .node.cur text{fill:#fff}
+.pat-seq,.pat-piles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pat-piles{gap:10px;align-items:flex-start;min-height:90px;padding:10px;background:#100a1e;border-radius:10px}
+.pat-card{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:#100a1e;font:13px 'Fira Code',monospace;color:var(--tx)}
+.pat-seq .pat-card.used{opacity:.45}.pat-card.cur{background:var(--pk);border-color:var(--pk);color:#fff}.pat-card.path{background:#1f5c3d;border-color:#2fbf71;opacity:1}
+.pat-pile{display:flex;flex-direction:column-reverse;gap:3px;align-items:center;padding:4px;border-radius:9px;border:1px solid transparent}.pat-pile.cur{border-color:var(--pk2)}
+.pat-pile .pat-card{background:var(--card);color:var(--mut)}.pat-pile .pat-card.top{color:var(--tx);border-color:var(--pk2)}
+.pat-label{order:-1;font:11px 'Fira Code',monospace;color:var(--mut)}
+.cht-svg .axis{stroke:#3a2d5c}.cht-svg .ln line{stroke:#6d5f8f;stroke-width:1.4}.cht-svg .ln text{fill:var(--mut);font:11px 'Fira Code',monospace;text-anchor:end}
+.cht-svg .ln.useless line{stroke-dasharray:5 4;opacity:.6}.cht-svg .ln.best line{stroke:var(--pk2)}
+.cht-svg .hull{stroke:var(--pk);stroke-width:4;stroke-linecap:round;opacity:.85}.cht-svg .query{stroke:#fff;stroke-dasharray:3 3;opacity:.5}.cht-svg .qpt{fill:#fff;stroke:var(--pk);stroke-width:2}
+@media (prefers-reduced-motion:reduce){.dp-table td{transition:none}}
+.viz-params input[type=range]{accent-color:var(--pk)}
