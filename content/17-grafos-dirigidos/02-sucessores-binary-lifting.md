@@ -18,7 +18,7 @@ A consulta de `k`-ésimo sucessor vira a decomposição binária de `k`. Não é
 
 ## Código — k-ésimo sucessor
 
-Use `LOG = 60` quando `k` pode chegar a `10^{18}`. Se o limite for menor, ajuste o número de níveis.
+Use `LOG = 60` quando `k` pode chegar a `10^{18}`. Se o limite for menor, ajuste o número de níveis. A consulta exige `k >= 0`; para um valor negativo, devolve `-1`.
 
 ```cpp
 const int LOG = 60;
@@ -34,6 +34,7 @@ void build(const vector<int>& prox) {
 }
 
 int kth(int v, long long k) {
+    if (k < 0) return -1;
     for (int j = 0; j < LOG; j++)
         if (k & (1LL << j)) v = up[j][v];
     return v;
