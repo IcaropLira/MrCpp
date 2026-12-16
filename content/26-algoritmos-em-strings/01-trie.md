@@ -130,6 +130,7 @@ struct TrieXor {
     long long count_less(int x, long long k) {
         if (k <= 0) return 0;
         if (t[0].qtd == 0) return 0;
+        if (k >= (1LL << 31)) return t[0].qtd;
 
         long long ans = 0;
         int u = 0;
