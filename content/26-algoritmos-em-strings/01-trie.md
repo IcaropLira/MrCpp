@@ -86,31 +86,65 @@ Cada número vira uma sequência de bits, do mais significativo ao menos signifi
 
 ```cpp
 struct TrieXor {
-    struct Node { int filho[2] = {-1, -1}; };
+    struct Node {
+        int filho[2] = {-1, -1};
+        int qtd = 0;
+    };
     vector<Node> t;
 
     TrieXor() { t.push_back(Node()); }
 
     void add(int x) {
         int u = 0;
+        t[u].qtd++;
         for (int b = 30; b >= 0; b--) {
             int bit = (x >> b) & 1;
             if (t[u].filho[bit] == -1) {
-                t[u].filho[bit] = t.size();
+                t[u].filho[bit] = (int)t.size();
                 t.push_back(Node());
             }
             u = t[u].filho[bit];
+            t[u].qtd++;
         }
     }
 
+    // Maior valor de x XOR y entre os valores inseridos.
+    // Retorna -1 se a trie estiver vazia.
     int max_xor(int x) {
+        if (t[0].qtd == 0) return -1;
+
         int u = 0, ans = 0;
         for (int b = 30; b >= 0; b--) {
             int bit = (x >> b) & 1, want = bit ^ 1;
-            if (t[u].filho[want] != -1) {
+            if (t[u].filho[want] != -1 && t[t[u].filho[want]].qtd > 0) {
                 ans |= (1 << b);
                 u = t[u].filho[want];
-            } else u = t[u].filho[bit];
+            } else {
+                u = t[u].filho[bit];
+            }
+        }
+        return ans;
+    }
+
+    // Conta y inseridos tais que (x XOR y) < k.
+    long long count_less(int x, long long k) {
+        if (k <= 0) return 0;
+        if (t[0].qtd == 0) return 0;
+        if (k >= (1LL << 31)) return t[0].qtd;
+
+        long long ans = 0;
+        int u = 0;
+        for (int b = 30; b >= 0 && u != -1; b--) {
+            int bit = (x >> b) & 1;
+            int limite = (k >> b) & 1;
+
+            if (limite) {
+                int igual = t[u].filho[bit];
+                if (igual != -1) ans += t[igual].qtd;
+                u = t[u].filho[bit ^ 1];
+            } else {
+                u = t[u].filho[bit];
+            }
         }
         return ans;
     }
@@ -128,7 +162,7 @@ for (int x : a) {
 }
 ```
 
-Use bits 30..0 para valores não negativos até `2^31-1`; para `long long`, percorra 62..0 e use `1LL << b`.
+Use bits 30..0 para valores não negativos até `2^31-1`; para `long long`, percorra 62..0 e use `1LL << b`. A trie precisa conter ao menos um valor para `max_xor`; a função retorna `-1` quando vazia. `count_less(x, k)` conta os valores inseridos `y` com `(x XOR y) < k`, em `O(31)`, para `0 <= x < 2^31`, valores inseridos no mesmo domínio e `k >= 0` (tipo `long long`). Se `k >= 2^31`, todos os valores contam.
 
 ### Variações recorrentes
 
@@ -136,7 +170,7 @@ Use bits 30..0 para valores não negativos até `2^31-1`; para `long long`, perc
 - **XOR mínimo:** faça o contrário: prefira o mesmo bit.
 - **Maior XOR de um par:** percorra o vetor, consulte os anteriores e insira o atual.
 - **Subarray com XOR máximo:** use prefix XOR; o XOR de `[l,r]` é `pref[r+1] ^ pref[l]`, e a trie busca o prefixo anterior que maximiza o resultado.
-- **XOR menor que K:** armazene contagem de elementos por nó e conte os caminhos que ficam abaixo do limite bit a bit.
+- **XOR menor que K:** `count_less(x, k)` percorre os bits de `k`. Quando o bit de `k` é `1`, todos os valores cujo XOR tem bit `0` já formam números menores nessa posição; some a contagem dessa subárvore e continue pela opção de bit `1`.
 - **XOR de caminho em árvore:** calcule `xr[v] = xr[pai[v]] ^ peso(pai[v],v)`; então `xorPath(u,v) = xr[u] ^ xr[v]` em árvore.
 
 
