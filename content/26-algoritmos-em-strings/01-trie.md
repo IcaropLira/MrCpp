@@ -127,7 +127,7 @@ struct TrieXor {
     }
 
     // Conta y inseridos tais que (x XOR y) < k.
-    long long count_less(int x, int k) {
+    long long count_less(int x, long long k) {
         if (k <= 0) return 0;
         if (t[0].qtd == 0) return 0;
 
@@ -145,7 +145,6 @@ struct TrieXor {
                 u = t[u].filho[bit];
             }
         }
-        if (u != -1) ans += t[u].qtd;
         return ans;
     }
 };
@@ -162,7 +161,7 @@ for (int x : a) {
 }
 ```
 
-Use bits 30..0 para valores não negativos até `2^31-1`; para `long long`, percorra 62..0 e use `1LL << b`. A trie precisa conter ao menos um valor para `max_xor`; a função retorna `-1` quando vazia. `count_less(x, k)` conta os valores inseridos `y` com `(x XOR y) < k`, em `O(31)`, para `0 <= x < 2^31` e `k` inteiro.
+Use bits 30..0 para valores não negativos até `2^31-1`; para `long long`, percorra 62..0 e use `1LL << b`. A trie precisa conter ao menos um valor para `max_xor`; a função retorna `-1` quando vazia. `count_less(x, k)` conta os valores inseridos `y` com `(x XOR y) < k`, em `O(31)`, para `0 <= x < 2^31` e `k >= 0` (tipo `long long`).
 
 ### Variações recorrentes
 
