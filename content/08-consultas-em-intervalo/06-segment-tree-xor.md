@@ -51,6 +51,50 @@ Defina `pref[0] = 0` e `pref[i+1] = pref[i] ^ a[i]`. Então o XOR de `[l,r]` é 
 Uma Fenwick também funciona porque XOR é associativo e cada valor é seu próprio inverso. Atualização pontual por diferença XOR:
 
 `delta = antigo ^ novo`, depois aplique `bit[i] ^= delta` nos índices Fenwick. O XOR de `[l,r]` é `prefix(r) ^ prefix(l-1)`.
+Implementação copiável, com índices zero-based e atualização por atribuição:
+
+```cpp
+struct BITXor {
+    int n;
+    vector<int> bit, a;
+
+    BITXor(const vector<int>& v) {
+        n = v.size();
+        bit.assign(n + 1, 0);
+        a = v;
+
+        for (int i = 0; i < n; i++)
+            add(i, a[i]);
+    }
+
+    void add(int i, int v) {
+        for (i++; i <= n; i += i & -i)
+            bit[i] ^= v;
+    }
+
+    void update(int i, int v) {
+        add(i, a[i] ^ v);
+        a[i] = v;
+    }
+
+    int pref(int r) {
+        int ans = 0;
+        for (r++; r > 0; r -= r & -r)
+            ans ^= bit[r];
+        return ans;
+    }
+
+    int query(int l, int r) {
+        if (l > r) return 0;
+        return pref(r) ^ pref(l - 1);
+    }
+};
+```
+
+- Construção: `O(n log n)`; atualização pontual e consulta: `O(log n)`.
+- `query(l, r)` usa intervalo inclusivo; `query(l, l)` devolve o elemento.
+- `query(l, r)` com `l > r` devolve o neutro `0`. Os índices de atualização devem estar em `0..n-1`.
+- `update(i, v)` atribui o novo valor; o XOR-delta é `a[i] ^ v`, não simplesmente `v`.
 
 ## Variações
 
