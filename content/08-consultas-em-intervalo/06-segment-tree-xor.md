@@ -59,7 +59,7 @@ struct BITXor {
     vector<int> bit, a;
 
     BITXor(const vector<int>& v) {
-        n = v.size();
+        n = (int)v.size();
         bit.assign(n + 1, 0);
         a = v;
 
